@@ -58,7 +58,7 @@ describe('AC-2 · the link confirms within seven days, once, and is forgotten af
   it('puts the address on the contact list and lands on the page that says so', async () => {
     const world = setup();
     const token = await confirmedLink(world);
-    const response = await world.handler(get('/confirm', { t: token }));
+    const response = await world.handler(post('/confirm', {}, { t: token }));
 
     assert.equal(location(response), `${SITE}/list/confirmed`);
     assert.deepEqual([...world.contacts.list], [EMAIL]);
@@ -67,8 +67,8 @@ describe('AC-2 · the link confirms within seven days, once, and is forgotten af
   it('followed twice, changes nothing', async () => {
     const world = setup();
     const token = await confirmedLink(world);
-    await world.handler(get('/confirm', { t: token }));
-    const again = await world.handler(get('/confirm', { t: token }));
+    await world.handler(post('/confirm', {}, { t: token }));
+    const again = await world.handler(post('/confirm', {}, { t: token }));
 
     assert.equal(location(again), `${SITE}/list/confirmed`);
     assert.equal(world.contacts.calls.filter(([what]) => what === 'add').length, 1);
@@ -77,9 +77,9 @@ describe('AC-2 · the link confirms within seven days, once, and is forgotten af
   it('followed after the reader left, does not bring the address back', async () => {
     const world = setup();
     const token = await confirmedLink(world);
-    await world.handler(get('/confirm', { t: token }));
-    await world.handler(get('/leave', { t: linkIn(world.mailer.sent[0], 'leave') }));
-    await world.handler(get('/confirm', { t: token }));
+    await world.handler(post('/confirm', {}, { t: token }));
+    await world.handler(post('/leave', {}, { t: linkIn(world.mailer.sent[0], 'leave') }));
+    await world.handler(post('/confirm', {}, { t: token }));
 
     assert.equal(world.contacts.list.size, 0);
   });
@@ -88,7 +88,7 @@ describe('AC-2 · the link confirms within seven days, once, and is forgotten af
     const world = setup();
     const token = await confirmedLink(world);
     world.clock.now += CONFIRM_SECONDS;
-    const response = await world.handler(get('/confirm', { t: token }));
+    const response = await world.handler(post('/confirm', {}, { t: token }));
 
     assert.equal(location(response), `${SITE}/list/invalid`);
     assert.equal(world.contacts.list.size, 0);
@@ -99,7 +99,7 @@ describe('AC-2 · the link confirms within seven days, once, and is forgotten af
     const token = await confirmedLink(world);
     const changed = token.slice(0, -1) + (token.endsWith('A') ? 'B' : 'A');
     for (const t of [changed, 'A'.repeat(43), 'short', '../../etc', undefined]) {
-      const response = await world.handler(get('/confirm', t === undefined ? {} : { t }));
+      const response = await world.handler(post('/confirm', {}, t === undefined ? {} : { t }));
       assert.equal(location(response), `${SITE}/list/invalid`);
     }
     assert.equal(world.contacts.list.size, 0);
@@ -250,8 +250,8 @@ describe('AC-4 and the settled rule · a redirect never goes where the request s
   it('carries the language to the page after confirming and after leaving', async () => {
     const world = setup();
     await signUp(world, EMAIL, { lang: 'nl' });
-    const confirmed = await world.handler(get('/confirm', { t: linkIn(world.mailer.sent[0], 'confirm') }));
-    const left = await world.handler(get('/leave', { t: linkIn(world.mailer.sent[0], 'leave') }));
+    const confirmed = await world.handler(post('/confirm', {}, { t: linkIn(world.mailer.sent[0], 'confirm') }));
+    const left = await world.handler(post('/leave', {}, { t: linkIn(world.mailer.sent[0], 'leave') }));
     assert.equal(location(confirmed), `${SITE}/nl/list/confirmed`);
     assert.equal(location(left), `${SITE}/nl/list/left`);
   });
@@ -282,7 +282,7 @@ describe('AC-5 · a reader leaves in one step and is not written to again', () =
   async function onTheList(world) {
     await signUp(world);
     const message = world.mailer.sent[0];
-    await world.handler(get('/confirm', { t: linkIn(message, 'confirm') }));
+    await world.handler(post('/confirm', {}, { t: linkIn(message, 'confirm') }));
     return message;
   }
 
@@ -302,7 +302,7 @@ describe('AC-5 · a reader leaves in one step and is not written to again', () =
     const message = await onTheList(world);
     assert.equal(world.contacts.list.size, 1);
 
-    const response = await world.handler(get('/leave', { t: linkIn(message, 'leave') }));
+    const response = await world.handler(post('/leave', {}, { t: linkIn(message, 'leave') }));
     assert.equal(location(response), `${SITE}/list/left`);
     assert.equal(world.contacts.list.size, 0);
   });
@@ -322,8 +322,8 @@ describe('AC-5 · a reader leaves in one step and is not written to again', () =
     const world = setup();
     await signUp(world);
     const message = world.mailer.sent[0];
-    await world.handler(get('/leave', { t: linkIn(message, 'leave') }));
-    const response = await world.handler(get('/confirm', { t: linkIn(message, 'confirm') }));
+    await world.handler(post('/leave', {}, { t: linkIn(message, 'leave') }));
+    const response = await world.handler(post('/confirm', {}, { t: linkIn(message, 'confirm') }));
 
     assert.equal(location(response), `${SITE}/list/invalid`);
     assert.equal(world.contacts.list.size, 0);
@@ -333,8 +333,8 @@ describe('AC-5 · a reader leaves in one step and is not written to again', () =
     const world = setup();
     const message = await onTheList(world);
     const link = linkIn(message, 'leave');
-    await world.handler(get('/leave', { t: link }));
-    const again = await world.handler(get('/leave', { t: link }));
+    await world.handler(post('/leave', {}, { t: link }));
+    const again = await world.handler(post('/leave', {}, { t: link }));
     assert.equal(location(again), `${SITE}/list/left`);
   });
 
@@ -344,11 +344,10 @@ describe('AC-5 · a reader leaves in one step and is not written to again', () =
     const link = linkIn(message, 'leave');
     const changed = link.slice(0, -2) + (link.endsWith('AA') ? 'BB' : 'AA');
     for (const t of [changed, link.slice(2), Buffer.from(EMAIL).toString('base64url'), 'x'.repeat(80), undefined]) {
-      const response = await world.handler(get('/leave', t === undefined ? {} : { t }));
+      const response = await world.handler(post('/leave', {}, t === undefined ? {} : { t }));
       assert.equal(location(response), `${SITE}/list/invalid`);
     }
-    const oneClick = post('/leave', {});
-    oneClick.queryStringParameters = { t: changed };
+    const oneClick = post('/leave', { 'List-Unsubscribe': 'One-Click' }, { t: changed });
     assert.equal((await world.handler(oneClick)).statusCode, 400);
     assert.equal(world.contacts.list.size, 1);
   });
@@ -398,9 +397,9 @@ describe('AC-9 · when it fails the failure is logged without an address, and th
     await signUp(world, EMAIL, { website: 'x' });
     await signUp(world);
     const message = world.mailer.sent[0];
-    await world.handler(get('/confirm', { t: linkIn(message, 'confirm') }));
-    await world.handler(get('/confirm', { t: linkIn(message, 'confirm') }));
-    await world.handler(get('/leave', { t: linkIn(message, 'leave') }));
+    await world.handler(post('/confirm', {}, { t: linkIn(message, 'confirm') }));
+    await world.handler(post('/confirm', {}, { t: linkIn(message, 'confirm') }));
+    await world.handler(post('/leave', {}, { t: linkIn(message, 'leave') }));
     world.mailer.failWith = new Error(`rejected ${EMAIL}`);
     await signUp(world, 'second.reader@example.com');
 

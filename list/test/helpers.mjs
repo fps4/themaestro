@@ -22,25 +22,41 @@ export const ENV = {
 
 export const EMAIL = 'reader.one@example.com';
 
-// The table, as the function sees it: items by key, with the same conditional write.
+// The table, as the function sees it: items by key, with the same conditional writes.
 export function fakeStore() {
   const items = new Map();
   const calls = [];
+  const slots = new Map();
   return {
     items,
     calls,
-    async reserve(addressKey, pendingKey, at, windowSeconds) {
+    slots,
+    async reserve(addressKey, pendingKey, at, windowSeconds, keepSeconds) {
       calls.push('reserve');
       const found = items.get(addressKey);
-      if (found && found.sent_at > at - windowSeconds) return false;
-      items.set(addressKey, { sent_at: at, pending: pendingKey });
+      if (found && found.sent_at !== undefined && found.sent_at > at - windowSeconds) return false;
+      const pendings = new Set(found ? found.pendings : []);
+      pendings.add(pendingKey);
+      items.set(addressKey, { sent_at: at, pendings, ttl: at + keepSeconds });
       return true;
     },
-    async release(key) {
-      items.delete(key);
+    async release(addressKey, pendingKey) {
+      const found = items.get(addressKey);
+      if (!found) return;
+      delete found.sent_at;
+      found.pendings.delete(pendingKey);
     },
     async remove(key) {
       items.delete(key);
+    },
+    async takeSlot(day, cap) {
+      const used = slots.get(day) || 0;
+      if (used >= cap) return false;
+      slots.set(day, used + 1);
+      return true;
+    },
+    async giveBackSlot(day) {
+      slots.set(day, Math.max(0, (slots.get(day) || 0) - 1));
     },
     async putPending(key, item) {
       items.set(key, { ...item, ttl: item.expires });
@@ -53,9 +69,11 @@ export function fakeStore() {
       const found = items.get(key);
       if (found) found.used_at = at;
     },
-    async cancelPending(addressKey) {
+    async withdraw(addressKey) {
       const found = items.get(addressKey);
-      if (found && found.pending) items.delete(found.pending);
+      if (!found) return;
+      for (const pendingKey of found.pendings) items.delete(pendingKey);
+      items.delete(addressKey);
     },
   };
 }
@@ -68,6 +86,7 @@ export function fakeContacts() {
     list,
     calls,
     async has(email) {
+      if (this.delay) await this.delay(50);
       return list.has(email);
     },
     async add(email) {
@@ -88,6 +107,7 @@ export function fakeMailer() {
     sent,
     failWith: null,
     async send(message) {
+      if (this.delay) await this.delay(400);
       if (this.failWith) throw this.failWith;
       sent.push(message);
     },
@@ -100,23 +120,40 @@ export function setup({ start = 1_800_000_000, env = {} } = {}) {
   const contacts = fakeContacts();
   const mailer = fakeMailer();
   const lines = [];
+  const levels = [];
+  // A second clock for how long things take: the fakes advance it, and sleeping advances it too.
+  const time = { ms: 0, slept: [] };
+  const delay = async (ms) => {
+    time.ms += ms;
+  };
+  contacts.delay = delay;
+  mailer.delay = delay;
   const config = loadConfig({ ...ENV, ...env });
   const handler = createApp({
     config,
     store,
     contacts,
     mailer,
-    log: createLogger((line) => lines.push(line)),
+    log: createLogger((line, level) => {
+      lines.push(line);
+      levels.push(level);
+    }),
     now: () => clock.now,
     randomBytes,
+    clock: () => time.ms,
+    sleep: async (ms) => {
+      time.slept.push(ms);
+      time.ms += ms;
+    },
   });
-  return { clock, store, contacts, mailer, lines, config, handler, key: (email) => addressKey(SECRET, email) };
+  return { clock, time, store, contacts, mailer, lines, levels, config, handler, key: (email) => addressKey(SECRET, email) };
 }
 
-export function post(path, fields) {
+export function post(path, fields, query) {
   return {
     requestContext: { http: { method: 'POST' } },
     rawPath: path,
+    queryStringParameters: query,
     headers: { 'content-type': 'application/x-www-form-urlencoded' },
     body: new URLSearchParams(fields).toString(),
     isBase64Encoded: false,

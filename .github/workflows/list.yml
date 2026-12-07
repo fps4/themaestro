@@ -82,6 +82,7 @@ jobs:
       TF_VAR_permissions_boundary_arn: ${{ vars.LIST_PERMISSIONS_BOUNDARY_ARN }}
       TF_VAR_alarm_email: ${{ vars.LIST_ALARM_EMAIL }}
       TF_VAR_dmarc_report_email: ${{ vars.LIST_DMARC_REPORT_EMAIL }}
+      TF_VAR_daily_cap: ${{ vars.LIST_DAILY_CAP || '200' }}
       TF_VAR_attach_domain: ${{ vars.LIST_ATTACH_DOMAIN == 'true' }}
       ROLE_ARN: ${{ vars.LIST_DEPLOY_ROLE_ARN }}
       STATE_BUCKET: ${{ vars.LIST_STATE_BUCKET }}
@@ -109,6 +110,7 @@ jobs:
         with:
           role-to-assume: ${{ vars.LIST_DEPLOY_ROLE_ARN }}
           aws-region: eu-central-1
+          mask-aws-account-id: true
           role-session-name: themaestro-list-deploy
 
       - name: Initialise, with the state kept where the repository variables say

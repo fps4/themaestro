@@ -164,7 +164,18 @@ resource "aws_lambda_function" "list" {
       FROM_ADDRESS      = var.from_address
       CONFIGURATION_SET = aws_sesv2_configuration_set.sending.configuration_set_name
       TOKEN_SECRET      = random_password.token_secret.result
+      DAILY_CAP         = tostring(var.daily_cap)
     }
+  }
+
+  # JSON, so that each line is an object whose "level" is the one the function logs with
+  # (console.error is ERROR, console.warn is WARN), which the metric filters below read. In the
+  # default text format a prefix comes before the line and the filters would never match.
+  logging_config {
+    log_format            = "JSON"
+    log_group             = aws_cloudwatch_log_group.function.name
+    application_log_level = "INFO"
+    system_log_level      = "WARN"
   }
 
   depends_on = [aws_cloudwatch_log_group.function, aws_iam_role_policy.function]
@@ -191,7 +202,7 @@ resource "aws_apigatewayv2_integration" "list" {
 }
 
 resource "aws_apigatewayv2_route" "list" {
-  for_each = toset(["POST /subscribe", "GET /confirm", "GET /leave", "POST /leave"])
+  for_each = toset(["POST /subscribe", "GET /confirm", "POST /confirm", "GET /leave", "POST /leave"])
 
   api_id    = aws_apigatewayv2_api.list.id
   route_key = each.value
@@ -282,11 +293,13 @@ resource "aws_sns_topic_subscription" "alarms" {
   endpoint  = var.alarm_email
 }
 
-# The function logs one line of JSON for each failure, with "level":"error".
+# The function logs one line for each event, with console.error for a failure and console.warn
+# when the day's cap on confirmation messages is reached; Lambda's JSON format puts the method's
+# level at the top of each line.
 resource "aws_cloudwatch_log_metric_filter" "errors" {
   name           = "${local.prefix}-errors"
   log_group_name = aws_cloudwatch_log_group.function.name
-  pattern        = "{ $.level = \"error\" }"
+  pattern        = "{ $.level = \"ERROR\" }"
 
   metric_transformation {
     name      = "LoggedErrors"
@@ -309,6 +322,34 @@ resource "aws_cloudwatch_metric_alarm" "logged_errors" {
   alarm_actions       = [aws_sns_topic.alarms.arn]
 
   depends_on = [aws_cloudwatch_log_metric_filter.errors]
+}
+
+resource "aws_cloudwatch_log_metric_filter" "cap_reached" {
+  name           = "${local.prefix}-cap-reached"
+  log_group_name = aws_cloudwatch_log_group.function.name
+  pattern        = "{ ($.level = \"WARN\") && ($.message = \"*daily_cap_reached*\") }"
+
+  metric_transformation {
+    name      = "CapReached"
+    namespace = local.prefix
+    value     = "1"
+  }
+}
+
+resource "aws_cloudwatch_metric_alarm" "cap_reached" {
+  alarm_name          = "${local.prefix}-cap-reached"
+  alarm_description   = "The day's cap on confirmation messages was reached: either a flood, or the list is doing well. Further addresses were not sent a message today."
+  namespace           = local.prefix
+  metric_name         = "CapReached"
+  statistic           = "Sum"
+  period              = 300
+  evaluation_periods  = 1
+  threshold           = 1
+  comparison_operator = "GreaterThanOrEqualToThreshold"
+  treat_missing_data  = "notBreaching"
+  alarm_actions       = [aws_sns_topic.alarms.arn]
+
+  depends_on = [aws_cloudwatch_log_metric_filter.cap_reached]
 }
 
 resource "aws_cloudwatch_metric_alarm" "function_errors" {

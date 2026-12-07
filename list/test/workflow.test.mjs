@@ -84,6 +84,14 @@ describe('AC-8 · no key, and a deploy only from main', () => {
     }
   });
 
+  it('masks the account’s id in the deploy log, and prints nothing but the DNS records from the state', () => {
+    assert.match(deployJob, /mask-aws-account-id: true/);
+    assert.equal(deployJob.match(/terraform output/g).length, 1);
+    assert.match(deployJob, /terraform output -json dns_records/);
+    assert.ok(!/upload-artifact|tfplan.*(cat|show)|terraform (show|state)/.test(workflow));
+    assert.match(deployJob, /TF_VAR_daily_cap: \$\{\{ vars\.LIST_DAILY_CAP \|\| '200' \}\}/);
+  });
+
   it('runs the tests and the Terraform checks on a pull request with no backend', () => {
     assert.match(testJob, /npm test/);
     assert.match(testJob, /terraform fmt -check/);

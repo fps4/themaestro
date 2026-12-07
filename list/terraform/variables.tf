@@ -10,7 +10,7 @@ variable "region" {
 }
 
 variable "permissions_boundary_arn" {
-  description = "The permissions boundary the function's own role is created with. Made once, by hand, outside this repository."
+  description = "The permissions boundary the function's own role is created with: the one that allows the function's runtime actions and nothing else. Made once, by hand, outside this repository."
   type        = string
 
   validation {
@@ -81,4 +81,15 @@ variable "throttle_burst" {
   description = "Requests the form's address answers at once, all visitors together."
   type        = number
   default     = 5
+}
+
+variable "daily_cap" {
+  description = "The most confirmation messages the list sends in a day, for all visitors together. It stands in for a limit on each visitor, which an HTTP API cannot give."
+  type        = number
+  default     = 200
+
+  validation {
+    condition     = var.daily_cap >= 1 && floor(var.daily_cap) == var.daily_cap
+    error_message = "Give a whole number of at least 1."
+  }
 }

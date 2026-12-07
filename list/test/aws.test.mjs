@@ -99,19 +99,56 @@ describe('the table', () => {
   it('marks an address with one conditional write that holds for a day, and says no when the condition fails', async () => {
     const client = fakeClient();
     const store = createStore(client, 'test-table');
-    assert.equal(await store.reserve('a#k', 't#p', 1000, 86400), true);
+    assert.equal(await store.reserve('a#k', 't#p', 1000, 86400, 604800), true);
 
     const { name, input } = client.asked[0];
-    assert.equal(name, 'PutItemCommand');
+    assert.equal(name, 'UpdateItemCommand');
     assert.equal(input.TableName, 'test-table');
-    assert.equal(input.ConditionExpression, 'attribute_not_exists(pk) OR sent_at <= :cutoff');
-    assert.deepEqual(input.ExpressionAttributeValues, { ':cutoff': { N: String(1000 - 86400) } });
-    assert.equal(input.Item.email, undefined, 'the mark holds no address');
+    assert.equal(input.UpdateExpression, 'SET sent_at = :at, #ttl = :ttl ADD pendings :pending');
+    assert.equal(input.ConditionExpression, 'attribute_not_exists(sent_at) OR sent_at <= :cutoff');
+    assert.deepEqual(input.ExpressionAttributeNames, { '#ttl': 'ttl' });
+    assert.deepEqual(input.ExpressionAttributeValues[':cutoff'], { N: String(1000 - 86400) });
+    assert.deepEqual(input.ExpressionAttributeValues[':ttl'], { N: String(1000 + 604800) });
+    assert.deepEqual(input.ExpressionAttributeValues[':pending'], { SS: ['t#p'] });
+    assert.ok(!JSON.stringify(input).includes('@'), 'the mark holds no address');
 
     const held = fakeClient(() => {
       throw refusal(ConditionalCheckFailedException);
     });
-    assert.equal(await createStore(held, 'test-table').reserve('a#k', 't#p', 1000, 86400), false);
+    assert.equal(await createStore(held, 'test-table').reserve('a#k', 't#p', 1000, 86400, 604800), false);
+  });
+
+  it('gives a mark back by taking out only the one confirmation, and does not make an item of its own', async () => {
+    const client = fakeClient();
+    await createStore(client, 'test-table').release('a#k', 't#p');
+    const { name, input } = client.asked[0];
+    assert.equal(name, 'UpdateItemCommand');
+    assert.equal(input.UpdateExpression, 'REMOVE sent_at DELETE pendings :pending');
+    assert.equal(input.ConditionExpression, 'attribute_exists(pk)');
+
+    const gone = fakeClient(() => {
+      throw refusal(ConditionalCheckFailedException);
+    });
+    await createStore(gone, 'test-table').release('a#k', 't#p');
+  });
+
+  it('counts the day’s messages with a conditional add, and says no at the cap', async () => {
+    const client = fakeClient();
+    assert.equal(await createStore(client, 'test-table').takeSlot('2026-12-07', 200, 1000), true);
+    const { input } = client.asked[0];
+    assert.equal(input.Key.pk.S, 'c#2026-12-07');
+    assert.equal(input.UpdateExpression, 'SET #ttl = :ttl ADD slots :one');
+    assert.equal(input.ConditionExpression, 'attribute_not_exists(slots) OR slots < :cap');
+    assert.deepEqual(input.ExpressionAttributeValues[':cap'], { N: '200' });
+
+    const full = fakeClient(() => {
+      throw refusal(ConditionalCheckFailedException);
+    });
+    assert.equal(await createStore(full, 'test-table').takeSlot('2026-12-07', 200, 1000), false);
+
+    const back = fakeClient();
+    await createStore(back, 'test-table').giveBackSlot('2026-12-07');
+    assert.deepEqual(back.asked[0].input.ExpressionAttributeValues, { ':minus': { N: '-1' } });
   });
 
   it('keeps a pending address with a time to live of its expiry, and reads it back', async () => {
@@ -132,12 +169,20 @@ describe('the table', () => {
     assert.equal(client.asked[0].input.ConditionExpression, 'attribute_exists(pk)');
   });
 
-  it('withdraws the pending address named by the mark', async () => {
-    const client = fakeClient((command) => (command.constructor.name === 'GetItemCommand' ? { Item: { pk: { S: 'a#k' }, pending: { S: 't#p' } } } : {}));
-    await createStore(client, 'test-table').cancelPending('a#k');
+  it('withdraws every pending address the mark names, then the mark itself', async () => {
+    const client = fakeClient((command) =>
+      command.constructor.name === 'GetItemCommand' ? { Item: { pk: { S: 'a#k' }, pendings: { SS: ['t#p1', 't#p2', 't#p3'] } } } : {},
+    );
+    await createStore(client, 'test-table').withdraw('a#k');
     assert.deepEqual(
       client.asked.map(({ name, input }) => [name, input.Key.pk.S]),
-      [['GetItemCommand', 'a#k'], ['DeleteItemCommand', 't#p']],
+      [['GetItemCommand', 'a#k'], ['DeleteItemCommand', 't#p1'], ['DeleteItemCommand', 't#p2'], ['DeleteItemCommand', 't#p3'], ['DeleteItemCommand', 'a#k']],
     );
+  });
+
+  it('does nothing for an address it holds no mark of', async () => {
+    const client = fakeClient(() => ({}));
+    await createStore(client, 'test-table').withdraw('a#k');
+    assert.equal(client.asked.length, 1);
   });
 });

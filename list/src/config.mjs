@@ -24,6 +24,15 @@ function need(env, name) {
   return value.trim();
 }
 
+function whole(value, fallback, name, min, max) {
+  if (value === undefined || value === '') return fallback;
+  const number = Number(value);
+  if (!Number.isInteger(number) || number < min || number > max) {
+    throw new Error(`${name} must be a whole number from ${min} to ${max}`);
+  }
+  return number;
+}
+
 function origin(value, name) {
   let url;
   try {
@@ -76,5 +85,9 @@ export function loadConfig(env) {
     fromAddress: need(env, 'FROM_ADDRESS'),
     configurationSet: need(env, 'CONFIGURATION_SET'),
     secret,
+    // At most this many confirmation messages a day, for the whole list.
+    dailyCap: whole(env.DAILY_CAP, 200, 'DAILY_CAP', 1, 100000),
+    // The form's answer takes at least this long, whatever the address turned out to be.
+    responseFloorMs: whole(env.RESPONSE_FLOOR_MS, 1500, 'RESPONSE_FLOOR_MS', 0, 8000),
   };
 }
