@@ -1,0 +1,75 @@
+---
+import Base from '../layouts/Base.astro';
+import Picture from './Picture.astro';
+import { getTexts } from '../i18n';
+
+interface Props {
+  lang: string;
+}
+
+const { lang } = Astro.props;
+const t = getTexts(lang);
+---
+
+<Base lang={lang} path="/">
+  <section class="hero wrap">
+    <p class="eyebrow">{t.hero.eyebrow}</p>
+    <h1>{t.hero.headline}</h1>
+    <p class="proof">
+      {t.hero.proof.map((line) => <span>{line}</span>)}
+    </p>
+    <div class="for">
+      <h2>{t.hero.forTitle}</h2>
+      <p>{t.hero.forText}</p>
+    </div>
+    <p class="status">{t.hero.status}</p>
+    <p class="read-on">
+      <span>{t.hero.readOn}</span>
+      <a class="button" href={t.links.repository.href}>{t.links.repository.label}</a>
+      <a class="button quiet" href={t.links.fieldNotes.href}>{t.links.fieldNotes.label}</a>
+    </p>
+  </section>
+
+  <div class="wrap">
+    <Picture texts={t.picture} />
+  </div>
+
+  <!-- Below the first screen: the place for the email signup. None yet. -->
+  <section class="signup wrap" id="signup" aria-labelledby="signup-title">
+    <h2 id="signup-title">{t.signup.title}</h2>
+    <p>{t.signup.text}</p>
+  </section>
+
+  <section class="trust wrap" aria-labelledby="trust-title">
+    <h2 id="trust-title">{t.trust.title}</h2>
+    <p>{t.trust.intro}</p>
+    <table>
+      <thead>
+        <tr><th scope="col">{t.trust.partHeading}</th><th scope="col">{t.trust.labelHeading}</th></tr>
+      </thead>
+      <tbody>
+        {
+          t.trust.rows.map((row) => (
+            <tr>
+              <td>{row.part}</td>
+              <td><span class={`label label-${row.kind}`}>{row.label}</span></td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+    <h3>{t.trust.labelsTitle}</h3>
+    <dl class="labels">
+      {
+        t.trust.labels.map((l) => (
+          <>
+            <dt>{l.name}</dt>
+            <dd>{l.means}</dd>
+          </>
+        ))
+      }
+    </dl>
+    <h3>{t.trust.notThisTitle}</h3>
+    <p>{t.trust.notThis}</p>
+  </section>
+</Base>

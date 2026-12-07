@@ -1,0 +1,43 @@
+---
+import type { Texts } from '../i18n/types';
+
+interface Props {
+  texts: Texts['picture'];
+}
+
+const { texts: p } = Astro.props;
+const chain = [p.strategy, p.goals, p.useCases, p.stories, p.evidence, p.acceptance];
+---
+
+<!-- Drawn from the texts of the page's language: HTML and CSS, not an image with words in it. -->
+<section class="picture" aria-labelledby="picture-title">
+  <h2 id="picture-title">{p.title}</h2>
+  <p class="picture-intro">{p.intro}</p>
+
+  <div class="map">
+    <p class="tag tag-build">{p.buildLabel}</p>
+    <ol class="chain" aria-label={p.chainLabel}>
+      {
+        chain.map((node) => (
+          <li class="node">
+            <strong>{node.name}</strong>
+            <span>{node.text}</span>
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="aside decisions">
+      <strong>{p.decisions.name}</strong>
+      <span>{p.decisions.text}</span>
+      <em>{p.decisions.relation}</em>
+    </div>
+
+    <div class="aside incidents">
+      <p class="tag tag-run">{p.runLabel}</p>
+      <strong>{p.incidents.name}</strong>
+      <span>{p.incidents.text}</span>
+      <em>{p.incidents.relation}</em>
+    </div>
+  </div>
+</section>

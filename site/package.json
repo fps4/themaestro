@@ -1,0 +1,20 @@
+{
+  "name": "themaestro-site",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The source of themaestro.dev: a static site with no script on the page.",
+  "license": "MIT",
+  "engines": { "node": ">=22.12.0" },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check:links": "node scripts/check-links.mjs dist",
+    "test": "node --test \"test/*.test.mjs\"",
+    "check": "npm run build && npm run check:links && npm test"
+  },
+  "dependencies": {
+    "astro": "6.4.8"
+  }
+}
