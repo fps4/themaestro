@@ -134,13 +134,13 @@ const en: Texts = {
           'To send no more than one confirmation message a day to the same address, a code made from the address is held for at most seven days. It cannot be turned back into the address.',
           'A count of the confirmation messages sent each day is kept for two days. It says nothing about who asked.',
           'The list’s log is kept for 30 days. It holds no address, and a reader is told apart in it only by a short code made from the address.',
-          'If a message to an address bounces, or is reported as unwanted, Amazon SES notes that and writes to the address no more.',
+          'If a message to an address bounces, or is reported as unwanted, Amazon SES then keeps the address on a do-not-send list, so that it is not written to again. That is a record of the address that stays.',
         ],
       },
       {
         heading: 'How to leave, and to have the address deleted',
         paragraphs: [
-          'Every message has a link to leave. It opens a page with one button; pressing it deletes the address from the list and withdraws any confirmation still waiting for it. Nothing is kept that says the address was there, not even a code made from it. A mail program’s own button to unsubscribe does the same.',
+          'Every message has a link to leave. It opens a page with one button; pressing it deletes the address from the list and withdraws any confirmation still waiting for it. The list and its table then keep nothing of the address, not even a code made from it. The lines of the list’s log, which hold a short code and never the address, age out within 30 days. A mail program’s own button to unsubscribe does the same.',
           'After you leave, you get nothing more unless someone enters the address again. Then one new confirmation message is sent, as for any new address.',
         ],
       },
@@ -184,7 +184,7 @@ const en: Texts = {
       description: 'The address is removed and gets nothing more.',
       heading: 'You are off the list',
       paragraphs: [
-        'The address is removed, and nothing is kept that says it was there. You get nothing more, unless the address is entered again; then you are sent one new confirmation message.',
+        'The address is removed, and the list and its table keep nothing of it. You get nothing more, unless the address is entered again; then you are sent one new confirmation message.',
       ],
     },
     backLabel: 'Back to the first page',

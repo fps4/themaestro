@@ -4,7 +4,7 @@
 #   list/checks/fence.sh <deploy-role-arn> <account-id> <other-systems-prefix> [<state-bucket>]
 #
 # Every line about another system must come out "refused"; every line about the list, "allowed".
-# Run it with credentials that may call iam:SimulatePrincipalPolicy. It makes no other call.
+# Run it with credentials that may call iam:SimulatePrincipalPolicy and iam:GetRole. It makes no other call.
 
 set -euo pipefail
 
