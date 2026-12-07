@@ -1,0 +1,56 @@
+# Licences
+
+Copyright (c) 2026 Farid Gurbanov. The copyright and the name "The Maestro" stay with the author.
+
+This repository is under two licences, one for each kind of content. The folder says which.
+
+| What | Where | Licence |
+|---|---|---|
+| Text and diagrams | `README.md`, `CONTRIBUTING.md`, `model/`, `principles/`, `practices/`, `example/`, `site/` (its pages), and every Mermaid diagram anywhere in the repository | **Creative Commons Attribution-ShareAlike 4.0 International** (CC BY-SA 4.0) |
+| Templates and agent definitions | `templates/`, which includes `templates/agents/` | **MIT**, in full below and in `templates/LICENSE` |
+| Repository plumbing | `.github/`, `.gitignore`, `CLAUDE.md` | **MIT**, as the templates |
+
+## CC BY-SA 4.0
+
+Text and diagrams are licensed under CC BY-SA 4.0. You may share and adapt them, for any purpose, if you give credit to the author, say whether you changed them, and publish what you make from them under the same licence.
+
+- Summary of the licence: <https://creativecommons.org/licenses/by-sa/4.0/>
+- The legal code, which is the licence itself: <https://creativecommons.org/licenses/by-sa/4.0/legalcode>
+
+This file states the licence and links to it; it does not reproduce its legal code. Where this file and the legal code differ, the legal code is the one that counts.
+
+Suggested credit: "The Maestro, by Farid Gurbanov, CC BY-SA 4.0", with a link to this repository.
+
+## MIT
+
+Applies to `templates/` (the templates and the agent definitions) and to the repository plumbing named above.
+
+MIT License
+
+Copyright (c) 2026 Farid Gurbanov
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+## Not covered
+
+The name "The Maestro" is not licensed by either licence. A copy of a page, a template or a diagram does not carry the right to present your work as the author's, or as endorsed by the author.
+
+The software that implements the method is not in this repository and is not covered by these licences.
+
+If a folder holds code of its own later (the site, most likely), its own page will say which licence applies to it before it is merged.
