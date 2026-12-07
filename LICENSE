@@ -9,6 +9,7 @@ This repository is under two licences, one for each kind of content. The folder 
 | Text and diagrams | `README.md`, `CONTRIBUTING.md`, `model/`, `principles/`, `practices/`, `example/`, `site/` (its pages), and every Mermaid diagram anywhere in the repository | **Creative Commons Attribution-ShareAlike 4.0 International** (CC BY-SA 4.0) |
 | Templates and agent definitions | `templates/`, which includes `templates/agents/` | **MIT**, in full below and in `templates/LICENSE` |
 | Repository plumbing | `.github/`, `.gitignore`, `CLAUDE.md` | **MIT**, as the templates |
+| Code | `list/`, the function behind the website's email list, its tests and its Terraform | **MIT**, as the templates |
 
 ## CC BY-SA 4.0
 
@@ -23,7 +24,7 @@ Suggested credit: "The Maestro, by Farid Gurbanov, CC BY-SA 4.0", with a link to
 
 ## MIT
 
-Applies to `templates/` (the templates and the agent definitions) and to the repository plumbing named above.
+Applies to `templates/` (the templates and the agent definitions) and to the repository plumbing and the code named above.
 
 MIT License
 
