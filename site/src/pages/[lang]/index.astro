@@ -1,0 +1,14 @@
+---
+import Home from '../../components/Home.astro';
+import { otherLanguages } from '../../i18n';
+
+// One page for each language but the default one, under its own prefix. With English alone
+// the list is empty and nothing is built here.
+export function getStaticPaths() {
+  return otherLanguages.map((l) => ({ params: { lang: l.code } }));
+}
+
+const { lang } = Astro.params;
+---
+
+<Home lang={lang!} />

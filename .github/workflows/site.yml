@@ -1,0 +1,101 @@
+name: site
+
+# The site in site/ is built and served by Cloudflare from main; this repository holds no
+# credential for it. This workflow does two things, both on GitHub's own runners:
+#
+#  - on a pull request that changes the site: builds it, checks its internal links and
+#    runs its tests, so that a broken build or a broken link fails the check;
+#  - on a merge to main that changes the site: waits until https://themaestro.dev serves
+#    that commit, read from the page itself (its "build-commit" meta tag), and fails if it
+#    does not within the wait stated below. That is what "deployed" means for the site.
+#
+# Until Cloudflare is connected to the repository the second job fails on main: nothing
+# serves the commit. That is expected, and it is the signal that the connection is missing.
+
+on:
+  pull_request:
+    paths:
+      - 'site/**'
+      - '.github/workflows/site.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'site/**'
+      - '.github/workflows/site.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: build, links and tests
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: site
+    env:
+      ASTRO_TELEMETRY_DISABLED: '1'
+    steps:
+      - name: Check out the change
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: site/.node-version
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+
+      - name: Install
+        run: npm ci
+
+      - name: Build the site
+        run: npm run build
+
+      - name: Check the internal links
+        run: npm run check:links
+
+      - name: Run the tests
+        run: npm test
+
+  live:
+    name: wait for themaestro.dev to serve this commit
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    # The wait: up to 20 minutes, asking every 30 seconds. The job's own limit is a little more.
+    timeout-minutes: 25
+    permissions: {}
+    env:
+      SITE_URL: https://themaestro.dev/
+      WAIT_SECONDS: '1200'
+      EVERY_SECONDS: '30'
+      WANT: ${{ github.sha }}
+    steps:
+      - name: Wait until the page carries this commit
+        run: |
+          set -u
+          deadline=$((SECONDS + WAIT_SECONDS))
+          served="nothing yet"
+          while true; do
+            page="$(curl -sS --max-time 20 -H 'Cache-Control: no-cache' "${SITE_URL}?commit=${WANT}" || true)"
+            served="$(printf '%s' "$page" | grep -o '<meta name="build-commit" content="[^"]*"' | head -n 1 | sed 's/.*content="//; s/"$//' || true)"
+            if [ "$served" = "$WANT" ]; then
+              echo "${SITE_URL} serves ${WANT}."
+              exit 0
+            fi
+            echo "Serving: ${served:-nothing readable}. Waiting for: ${WANT}."
+            if [ "$SECONDS" -ge "$deadline" ]; then
+              break
+            fi
+            sleep "$EVERY_SECONDS"
+          done
+          echo "::error::${SITE_URL} did not serve ${WANT} within ${WAIT_SECONDS} seconds (last seen: ${served:-nothing readable}). Is Cloudflare connected to this repository, and did its build pass?"
+          exit 1

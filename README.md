@@ -87,7 +87,7 @@ Start here, then the folders in this order. Every folder has one page that says 
 | [`practices/`](practices/README.md) | Strategy, architecture, agentic workflow, governance, operations | not yet | CC BY-SA 4.0 |
 | [`templates/`](templates/README.md) | Files to copy into your own repository, and the specialists' definitions | not yet | MIT |
 | [`example/`](example/README.md) | One goal on a made-up company, carried from strategy to deploy | not yet | CC BY-SA 4.0 |
-| [`site/`](site/README.md) | The source of the method's website | not yet | pages CC BY-SA 4.0 |
+| [`site/`](site/README.md) | The source of the method's website | first page | pages CC BY-SA 4.0 |
 
 Other files: [CONTRIBUTING.md](CONTRIBUTING.md) says what is welcome and what is not, [LICENSE](LICENSE) says what you may do with the content, and [CLAUDE.md](CLAUDE.md) holds the rules for an agent that works in this repository.
 

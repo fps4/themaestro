@@ -1,0 +1,76 @@
+---
+import '../styles/site.css';
+import { defaultLanguage, languages, getTexts, pageHref, pageUrl } from '../i18n';
+import { buildCommit } from '../lib/commit';
+
+interface Props {
+  lang: string;
+  /** The page's path inside the site, in the default language: `/` for the first page. */
+  path?: string;
+}
+
+const { lang, path = '/' } = Astro.props;
+const t = getTexts(lang);
+const site = Astro.site!;
+const canonical = pageUrl(lang, path, site);
+const hasOtherVersions = languages.length > 1;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{t.meta.title}</title>
+    <meta name="description" content={t.meta.description} />
+    <meta name="build-commit" content={buildCommit} />
+    <link rel="canonical" href={canonical.href} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={t.meta.siteName} />
+    <meta property="og:title" content={t.meta.title} />
+    <meta property="og:description" content={t.meta.description} />
+    <meta property="og:url" content={canonical.href} />
+    <meta name="color-scheme" content="light dark" />
+    {
+      /* The other-language versions of this page. Empty while there is one language. */
+      hasOtherVersions &&
+        languages.map((l) => (
+          <link rel="alternate" hreflang={l.code} href={pageUrl(l.code, path, site).href} />
+        ))
+    }
+    {
+      hasOtherVersions && (
+        <link rel="alternate" hreflang="x-default" href={pageUrl(defaultLanguage, path, site).href} />
+      )
+    }
+  </head>
+  <body>
+    <a class="skip" href="#content">{t.skipToContent}</a>
+    <header class="site-header">
+      <div class="wrap bar">
+        <a class="brand" href={pageHref(lang, '/')}>{t.meta.siteName}</a>
+        <nav aria-label={t.header.navLabel}>
+          <ul>
+            <li><a href={t.links.repository.href}>{t.links.repository.label}</a></li>
+            <li><a href={t.links.fieldNotes.href}>{t.links.fieldNotes.label}</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+    <main id="content">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>{t.footer.licence}</p>
+        <p>{t.footer.name}</p>
+        <p>
+          <a href={t.links.source.href}>{t.links.source.label}</a>
+          ·
+          <a href={t.links.licences.href}>{t.links.licences.label}</a>
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
