@@ -1,0 +1,138 @@
+name: list
+
+# The list of themaestro.dev, in `list/`.
+#
+# A pull request runs the function's tests and checks the Terraform: no backend, no
+# credentials, nothing planned against any account.
+#
+# A push to main also deploys, as the role the account trusts for that branch alone. No key is
+# kept anywhere: GitHub's own identity token is exchanged for the role's short-lived credentials.
+# The deploy is skipped while the repository variable LIST_DEPLOY_ROLE_ARN is unset, so merging
+# before the role exists changes nothing.
+
+on:
+  pull_request:
+    paths:
+      - 'list/**'
+      - '.github/workflows/list.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'list/**'
+      - '.github/workflows/list.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: list-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: list/package-lock.json
+
+      - name: Install what the tests need
+        working-directory: list
+        run: npm ci --ignore-scripts
+
+      - name: Run the function's tests
+        working-directory: list
+        run: npm test
+
+      - name: Set up Terraform
+        uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with:
+          terraform_version: 1.17.1
+          terraform_wrapper: false
+
+      - name: Check the Terraform's formatting
+        working-directory: list/terraform
+        run: terraform fmt -check -recursive
+
+      - name: Validate the Terraform, with no backend and no credentials
+        working-directory: list/terraform
+        run: |
+          terraform init -backend=false -input=false
+          terraform validate
+
+  deploy:
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.LIST_DEPLOY_ROLE_ARN != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    # The one job that may ask GitHub for an identity token.
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      TF_VAR_permissions_boundary_arn: ${{ vars.LIST_PERMISSIONS_BOUNDARY_ARN }}
+      TF_VAR_alarm_email: ${{ vars.LIST_ALARM_EMAIL }}
+      TF_VAR_dmarc_report_email: ${{ vars.LIST_DMARC_REPORT_EMAIL }}
+      TF_VAR_attach_domain: ${{ vars.LIST_ATTACH_DOMAIN == 'true' }}
+      ROLE_ARN: ${{ vars.LIST_DEPLOY_ROLE_ARN }}
+      STATE_BUCKET: ${{ vars.LIST_STATE_BUCKET }}
+      STATE_REGION: ${{ vars.LIST_STATE_REGION }}
+    steps:
+      - name: Keep the account's names out of this public log
+        run: |
+          for value in "$ROLE_ARN" "$STATE_BUCKET" "$TF_VAR_permissions_boundary_arn" "$TF_VAR_alarm_email"; do
+            if [ -n "${value}" ]; then echo "::add-mask::${value}"; fi
+          done
+
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Terraform
+        uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with:
+          terraform_version: 1.17.1
+          terraform_wrapper: false
+
+      - name: Assume the deploy role
+        uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
+        with:
+          role-to-assume: ${{ vars.LIST_DEPLOY_ROLE_ARN }}
+          aws-region: eu-central-1
+          role-session-name: themaestro-list-deploy
+
+      - name: Initialise, with the state kept where the repository variables say
+        working-directory: list/terraform
+        run: |
+          terraform init -input=false \
+            -backend-config="bucket=${STATE_BUCKET}" \
+            -backend-config="region=${STATE_REGION}"
+
+      - name: Plan
+        working-directory: list/terraform
+        run: terraform plan -input=false -out=tfplan
+
+      - name: Apply
+        working-directory: list/terraform
+        run: terraform apply -input=false tfplan
+
+      - name: Show the DNS records to add by hand
+        working-directory: list/terraform
+        run: |
+          {
+            echo '## DNS records to add (DNS only, not proxied)'
+            echo
+            echo '| Purpose | Type | Name | Value |'
+            echo '|---|---|---|---|'
+            terraform output -json dns_records | jq -r '.[] | "| \(.purpose) | \(.type) | `\(.name)` | `\(.value)` |"'
+          } >> "$GITHUB_STEP_SUMMARY"

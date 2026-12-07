@@ -1,0 +1,7 @@
+node_modules/
+terraform/.terraform/
+terraform/build/
+*.tfplan
+*.tfstate
+*.tfstate.*
+*.tfvars
