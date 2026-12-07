@@ -131,5 +131,22 @@ export default xx;
     assert.match(html, /<link rel="alternate" hreflang="x-default" href="https:\/\/themaestro\.dev\/"/);
   }
 
+  // The signup and its pages come with the language, with no layout change: the form carries
+  // the page's language, and the privacy page and the list's four pages exist under the prefix.
+  assert.match(xx, /<input type="hidden" name="lang" value="xx">/);
+  assert.match(en, /<input type="hidden" name="lang" value="en">/);
+  assert.match(xx, /<a href="\/xx\/privacy\/">/, 'the signup line links to the privacy page of its language');
+  for (const path of ['privacy', 'list/sent', 'list/invalid', 'list/confirmed', 'list/left']) {
+    const file = join(dir, 'dist/xx', path, 'index.html');
+    assert.ok(existsSync(file), `the page exists at /xx/${path}/`);
+    const html = readFileSync(file, 'utf8');
+    assert.match(html, /<html lang="xx"/);
+    assert.match(html, new RegExp(`<link rel="canonical" href="https://themaestro\\.dev/xx/${path}/"`));
+    assert.match(html, /<a class="brand" href="\/xx\/">/);
+    assert.match(html, /<link rel="alternate" hreflang="en" href="https:\/\/themaestro\.dev\//);
+    assert.ok(existsSync(join(dir, 'dist', path, 'index.html')), `and at /${path}/ in English`);
+  }
+  assert.match(page(dir, 'xx', 'list', 'sent'), /<a href="\/xx\/#signup">/);
+
   assert.deepEqual(checkLinks(join(dir, 'dist')), []);
 });

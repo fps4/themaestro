@@ -1,6 +1,6 @@
 # Site
 
-The source of the method's website, [themaestro.dev](https://themaestro.dev): a static site with one page so far. Plain HTML and one stylesheet, no script on the page, no web font, nothing loaded from another host.
+The source of the method's website, [themaestro.dev](https://themaestro.dev): a static site with the first page, a privacy page and the four pages the email list sends a visitor back to. Plain HTML and one stylesheet, no script on any page, no web font, nothing loaded from another host.
 
 ## Licence
 
@@ -34,9 +34,11 @@ src/
     texts/en.ts      every sentence a visitor reads, the picture's labels, the title and description
     index.ts         the list, the texts by language, and pageHref(), the one helper for links
   layouts/Base.astro the page's head and frame; declares its language from the list
-  components/        the page and its picture, drawn from the texts as HTML and CSS
+  components/        the page, its picture and its signup form, the privacy page and the list's pages, drawn from the texts as HTML and CSS
+  lib/list.ts        the one place that holds the form's address and the paths of the list's four pages
   pages/index.astro  the default language, at /
-  pages/[lang]/      every other language, under /<code>/
+  pages/privacy.astro, pages/[...list].astro   the privacy page and the list's pages, in the default language
+  pages/[lang]/      every other language, under /<code>/: the same pages
   styles/site.css
 public/_headers      Content-Security-Policy and cache rules, read by Cloudflare
 scripts/check-links.mjs
@@ -55,6 +57,16 @@ Two changes, and no layout, component or page is edited:
 The page is then built at `/nl/`, English stays at `/`, each page names the other versions in its head, and `<html lang>` follows the list. Every link between pages of the site goes through `pageHref()` in `src/i18n/index.ts`, so none has to be rewritten. `test/languages.test.mjs` does exactly this with a made-up language, `xx`, and fails if anything outside `src/i18n/` has to change.
 
 Not yet built: the Dutch texts, the language link a visitor sees, and a check that no page arrives in one language only.
+
+## The signup
+
+The first page has a plain HTML form that posts an address to [the list](../list/README.md), a line under it that says what happens to the address, and a link to `/privacy`. There is no script: the browser checks that the field holds an address, and the list answers with a redirect to one of four pages of this site, at `/list/sent`, `/list/invalid`, `/list/confirmed` and `/list/left` (under `/<code>/` for another language). Those four are not indexed by search engines (`noindex`); the privacy page is.
+
+- **The form's address and the four paths** are set in `src/lib/list.ts` and nowhere else. The list holds the same four paths as its own settings; if one changes there, change it here. The address also stands, as an origin, in the `form-action` of the Content-Security-Policy in `public/_headers`, and `test/signup.test.mjs` fails if the two differ.
+- **`form-action` names `'self'` as well as the list.** The list answers the post with a redirect to this site, and a browser checks the policy again for the redirect: with the list's origin alone, Chrome blocks the redirect and the visitor is left on the first page.
+- **The hidden field** the list uses against robots is hidden by the class `hp` in the stylesheet, not by an inline style, which the policy refuses.
+- **The privacy page says only what the list's README shows.** If the list changes what it keeps, or for how long, change the page's texts with it.
+- **Until the list is deployed** the form posts to an address that does not answer yet.
 
 ## How a merge reaches the domain
 
@@ -78,4 +90,4 @@ For the check to read the commit, Cloudflare must build every push to `main` tha
 
 ## What is still to come
 
-A signup for new pages (the page has a marked place for it below the first screen), the Dutch site, and the pages of the method itself as they are written.
+The Dutch site, and the pages of the method itself as they are written.

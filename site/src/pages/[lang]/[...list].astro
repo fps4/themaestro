@@ -1,0 +1,20 @@
+---
+import ListPage from '../../components/ListPage.astro';
+import { otherLanguages } from '../../i18n';
+import { listPageNames, listPagePaths, routeParam } from '../../lib/list';
+
+// The same four pages under each other language's prefix.
+export function getStaticPaths() {
+  return otherLanguages.flatMap((l) =>
+    listPageNames.map((page) => ({
+      params: { lang: l.code, list: routeParam(listPagePaths[page]) },
+      props: { page },
+    })),
+  );
+}
+
+const { lang } = Astro.params;
+const { page } = Astro.props;
+---
+
+<ListPage lang={lang!} page={page} />

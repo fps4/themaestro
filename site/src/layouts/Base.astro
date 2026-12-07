@@ -7,10 +7,17 @@ interface Props {
   lang: string;
   /** The page's path inside the site, in the default language: `/` for the first page. */
   path?: string;
+  /** The page's own title and description; the first page's, from the texts, when left out. */
+  title?: string;
+  description?: string;
+  /** Asks search engines not to index the page. */
+  noindex?: boolean;
 }
 
-const { lang, path = '/' } = Astro.props;
+const { lang, path = '/', noindex = false } = Astro.props;
 const t = getTexts(lang);
+const title = Astro.props.title ?? t.meta.title;
+const description = Astro.props.description ?? t.meta.description;
 const site = Astro.site!;
 const canonical = pageUrl(lang, path, site);
 const hasOtherVersions = languages.length > 1;
@@ -21,15 +28,16 @@ const hasOtherVersions = languages.length > 1;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{t.meta.title}</title>
-    <meta name="description" content={t.meta.description} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
     <meta name="build-commit" content={buildCommit} />
     <link rel="canonical" href={canonical.href} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={t.meta.siteName} />
-    <meta property="og:title" content={t.meta.title} />
-    <meta property="og:description" content={t.meta.description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical.href} />
     <meta name="color-scheme" content="light dark" />
     {

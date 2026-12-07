@@ -8,6 +8,14 @@ export interface Node {
   text: string;
 }
 
+export interface ListPageTexts {
+  /** The page's title in the browser. */
+  title: string;
+  description: string;
+  heading: string;
+  paragraphs: string[];
+}
+
 export interface Texts {
   /** Read by screen readers and shown on focus; the first thing in the page. */
   skipToContent: string;
@@ -64,7 +72,34 @@ export interface Texts {
   };
   signup: {
     title: string;
-    text: string;
+    /** What the signup is for, above the form. */
+    intro: string;
+    /** The visible label of the address field. */
+    emailLabel: string;
+    button: string;
+    /** The line under the form: what is done with the address, who keeps it, how to leave. */
+    line: string;
+    /** The link after that line to the privacy page. */
+    privacyLink: string;
+  };
+  /** The page at /privacy, under the language's prefix. */
+  privacy: {
+    title: string;
+    description: string;
+    heading: string;
+    intro: string;
+    sections: { heading: string; paragraphs: string[] }[];
+  };
+  /** The four pages the list redirects to, by the name the list uses for each. */
+  listPages: {
+    sent: ListPageTexts;
+    invalid: ListPageTexts;
+    confirmed: ListPageTexts;
+    left: ListPageTexts;
+    /** The link on each of them back to the first page's signup. */
+    backLabel: string;
+    /** The link on each of them to the privacy page. */
+    privacyLabel: string;
   };
   footer: {
     licence: string;
