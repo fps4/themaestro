@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import { getTexts, pageHref } from '../i18n';
+import { listPagePaths, type ListPageName } from '../lib/list';
+
+interface Props {
+  lang: string;
+  page: ListPageName;
+}
+
+const { lang, page } = Astro.props;
+const t = getTexts(lang);
+const p = t.listPages[page];
+---
+
+<!-- One of the four pages the list sends a visitor back to. It is not indexed. -->
+<Base lang={lang} path={`${listPagePaths[page]}/`} title={p.title} description={p.description} noindex>
+  <article class="prose wrap">
+    <h1>{p.heading}</h1>
+    {p.paragraphs.map((text) => <p>{text}</p>)}
+    <p class="back">
+      <a href={pageHref(lang, '/#signup')}>{t.listPages.backLabel}</a>
+      ·
+      <a href={pageHref(lang, '/privacy/')}>{t.listPages.privacyLabel}</a>
+    </p>
+  </article>
+</Base>

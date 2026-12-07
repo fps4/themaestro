@@ -1,0 +1,12 @@
+---
+import Privacy from '../../components/Privacy.astro';
+import { otherLanguages } from '../../i18n';
+
+export function getStaticPaths() {
+  return otherLanguages.map((l) => ({ params: { lang: l.code } }));
+}
+
+const { lang } = Astro.params;
+---
+
+<Privacy lang={lang!} />

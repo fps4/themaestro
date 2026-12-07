@@ -1,7 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import Picture from './Picture.astro';
-import { getTexts } from '../i18n';
+import { getTexts, pageHref } from '../i18n';
+import { listFormAction } from '../lib/list';
 
 interface Props {
   lang: string;
@@ -34,10 +35,24 @@ const t = getTexts(lang);
     <Picture texts={t.picture} />
   </div>
 
-  <!-- Below the first screen: the place for the email signup. None yet. -->
+  <!-- Below the first screen: the email signup. A plain form, no script; it posts to the list. -->
   <section class="signup wrap" id="signup" aria-labelledby="signup-title">
     <h2 id="signup-title">{t.signup.title}</h2>
-    <p>{t.signup.text}</p>
+    <p>{t.signup.intro}</p>
+    <form method="post" action={listFormAction}>
+      <label for="signup-email">{t.signup.emailLabel}</label>
+      <div class="signup-row">
+        <input id="signup-email" type="email" name="email" required autocomplete="email" />
+        <!-- A field only a robot fills in; the list ignores a post that has it. Hidden by the stylesheet. -->
+        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <input type="hidden" name="lang" value={lang} />
+        <button class="button" type="submit">{t.signup.button}</button>
+      </div>
+    </form>
+    <p class="signup-line">
+      {t.signup.line}
+      <a href={pageHref(lang, '/privacy/')}>{t.signup.privacyLink}</a>
+    </p>
   </section>
 
   <section class="trust wrap" aria-labelledby="trust-title">

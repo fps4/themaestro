@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import { getTexts, pageHref } from '../i18n';
+
+interface Props {
+  lang: string;
+}
+
+const { lang } = Astro.props;
+const t = getTexts(lang);
+const p = t.privacy;
+---
+
+<Base lang={lang} path="/privacy/" title={p.title} description={p.description}>
+  <article class="prose wrap">
+    <h1>{p.heading}</h1>
+    <p class="lead">{p.intro}</p>
+    {
+      p.sections.map((s) => (
+        <section>
+          <h2>{s.heading}</h2>
+          {s.paragraphs.map((text) => <p>{text}</p>)}
+        </section>
+      ))
+    }
+    <p class="back"><a href={pageHref(lang, '/#signup')}>{t.listPages.backLabel}</a></p>
+  </article>
+</Base>

@@ -1,0 +1,18 @@
+---
+import ListPage from '../components/ListPage.astro';
+import { defaultLanguage } from '../i18n';
+import { listPageNames, listPagePaths, routeParam } from '../lib/list';
+
+// The four pages the list redirects to, at the paths the site's configuration names
+// (src/lib/list.ts), in the default language.
+export function getStaticPaths() {
+  return listPageNames.map((page) => ({
+    params: { list: routeParam(listPagePaths[page]) },
+    props: { page },
+  }));
+}
+
+const { page } = Astro.props;
+---
+
+<ListPage lang={defaultLanguage} page={page} />
