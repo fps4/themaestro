@@ -10,61 +10,123 @@ const en: Texts = {
       'The Maestro is a method: an operating model for products that are built and run with agents. Agents draft. People decide at gates. Delivery is proven by evidence.',
   },
   header: {
-    navLabel: 'Elsewhere',
+    navLabel: 'Site',
+    picture: 'The picture',
+    trust: 'How much to trust',
+    open: 'What is open',
   },
   links: {
-    repository: { label: 'The method on GitHub', href: 'https://github.com/fps4/themaestro' },
+    repository: { label: 'GitHub', href: 'https://github.com/fps4/themaestro' },
     fieldNotes: { label: 'Field notes', href: 'https://faridgurbanov.com' },
-    source: { label: 'Source of this site', href: 'https://github.com/fps4/themaestro/tree/main/site' },
     licences: { label: 'Licences', href: 'https://github.com/fps4/themaestro/blob/main/LICENSE' },
+    privacy: 'Privacy',
   },
   hero: {
-    eyebrow: 'The Maestro · a method, written down in the open',
+    eyebrow: 'An open method for agentic product development',
     headline: 'Build and run products with agents, under governance.',
+    lead: 'The Maestro is an operating model for teams that let agents do real work on real products: one record from strategy to incident, where agents do the work, people hold the decisions, and evidence says what is true.',
     proof: [
       'Agents draft.',
       'People decide at gates.',
       'Delivery is proven by evidence.',
     ],
-    forTitle: 'Who it is for',
-    forText:
-      'Architects and engineering leads whose teams let agents do real work on real products, and who need to know why something was built, who allowed it, and whether it worked once it was live.',
-    status:
-      'As of 2026-12-07 only the structure of the method is published. Its pages arrive one at a time, and each says how much it can be trusted.',
-    readOn: 'Read on',
   },
   picture: {
-    title: 'How the work fits together',
+    title: 'The picture',
     intro:
-      'One record runs from strategy to incident. It has two halves, building a product and running it, and governance runs through both.',
+      'Building and running are one record. Every piece of work traces up to why it exists and down to the deploy that proves it, and what goes wrong in production comes back as work.',
     buildLabel: 'Build',
+    build: [
+      {
+        label: 'Why',
+        name: 'Strategy',
+        text: 'Statements that may be wrong, each resting on named assumptions.',
+        gate: 'Gate: adoption',
+      },
+      {
+        label: 'For whom',
+        name: 'Goal',
+        text: 'What a person wants from the product, climbing stage by stage.',
+        gate: 'Gate: stage review',
+      },
+      {
+        label: 'What',
+        name: 'Use case',
+        text: 'An actor reaching the goal: main scenario, extensions, how we will know.',
+        gate: 'Gate: review',
+      },
+      {
+        label: 'One change',
+        name: 'Story',
+        text: 'One slice with checkable acceptance criteria, drafted by an agent.',
+        gate: 'Gate: approval',
+      },
+      {
+        label: 'One story',
+        name: 'Pull request',
+        text: 'Names the story it implements. Built and reviewed by specialists.',
+        gate: 'Gate: merge',
+      },
+      {
+        label: 'Evidence',
+        name: 'Deploy',
+        text: 'The merge and the deploy move the story. Nobody sets a status.',
+        gate: 'Then: accepted by users',
+      },
+    ],
     runLabel: 'Run',
-    chainLabel: 'From strategy to acceptance',
-    strategy: { name: 'Strategy', text: 'Why, as statements that rest on assumptions.' },
-    goals: { name: 'Goals', text: 'What the product is for.' },
-    useCases: { name: 'Use cases', text: 'An actor reaching a goal.' },
-    stories: {
-      name: 'Stories',
-      text: 'One change, one pull request, with acceptance criteria.',
+    run: [
+      {
+        label: 'What is seen',
+        name: 'Signal',
+        text: 'What the running product reports: an outage, an alarm, a failed check.',
+        gate: 'Severity sets who must act',
+      },
+      {
+        label: 'What broke',
+        name: 'Incident',
+        text: 'One item, one owner, one timeline. Agents work it under the same rules as a build.',
+        gate: 'Gate: all-clear',
+      },
+      {
+        label: 'Why',
+        name: 'Cause analysis',
+        text: 'Blameless: the timeline, the contributing factors, the actions owed.',
+        gate: 'Gate: review',
+      },
+      {
+        label: 'Back to build',
+        name: 'Follow-up story',
+        text: 'Each action becomes a story or a bug, and is counted until it is deployed.',
+        gate: 'Gate: approval',
+      },
+    ],
+    governance: {
+      title: 'Governance runs through both',
+      statements: [
+        'Only a person passes a gate',
+        'Agents and people act under separate identities',
+        'A decision is versioned, never edited',
+        'Standards are checked, not assumed',
+      ],
     },
-    evidence: { name: 'Evidence', text: 'Merge, deploy, and the checks after the deploy.' },
-    acceptance: { name: 'Acceptance', text: 'A person accepts, or sends back.' },
     decisions: {
-      name: 'Decisions',
-      text: 'What was chosen, and why.',
-      relation: 'A decision is taken under a strategy. Stories follow a decision.',
+      before: 'Beside both chains: a ',
+      term: 'decision',
+      after: ' records a choice that shapes what is built or how it is run, and work follows it.',
     },
-    incidents: {
-      name: 'Incidents and their causes',
-      text: 'The run half of the record.',
-      relation:
-        'Evidence leads to incidents. A cause leads to new stories. A broken assumption starts a new version of the strategy.',
-    },
+  },
+  open: {
+    title: 'What is open',
+    text: 'The method is open: its model, principles, practices, templates and example are written in the repository as they are published, under open licences. The software that runs it is not published here.',
+    link: 'How to use and share it',
   },
   trust: {
     title: 'How much to trust each part',
     intro:
       'Nothing here is claimed as proven. Each named part carries one label, and where there was doubt the weaker label was taken. This is the same table as in the repository.',
+    status:
+      'As of 2026-12-07 only the structure of the method is published. Its pages arrive one at a time, and each says how much it can be trusted.',
     partHeading: 'Part',
     labelHeading: 'Label',
     rows: [
@@ -84,11 +146,13 @@ const en: Texts = {
         name: 'in use',
         means:
           'It has run on a real product since a date the page states. Even then it is the author’s experience, not a measured result.',
+        kind: 'use',
       },
-      { name: 'in trial', means: 'It is being run now and has not yet been judged.' },
+      { name: 'in trial', means: 'It is being run now and has not yet been judged.', kind: 'trial' },
       {
         name: 'idea',
         means: 'It is a position the author holds and has not yet run.',
+        kind: 'idea',
       },
     ],
     notThisTitle: 'What this is not',
@@ -97,10 +161,10 @@ const en: Texts = {
   },
   signup: {
     title: 'Hear when a part is added or changed',
-    intro: 'Leave your email address and the author writes to you when a part of the method is added or changed. Nothing else.',
-    emailLabel: 'Your email address',
+    emailLabel: 'Email address',
+    placeholder: 'you@example.com',
     button: 'Keep me posted',
-    line: 'Your address is used for that and for nothing else. The author keeps it, in Amazon Web Services in the EU. It is on the list only once you confirm it from the message you are sent, and every message has a link to leave.',
+    line: 'One email when a part of the method is added or changed, nothing else. Your address is used only for this list. The author keeps it, in Amazon Web Services in the EU. It is on the list only once you confirm it from the message you are sent, and every message has a link to leave.',
     privacyLink: 'How your address is kept',
   },
   privacy: {
@@ -193,6 +257,7 @@ const en: Texts = {
   footer: {
     licence: 'Pages are licensed CC BY-SA 4.0. The site’s code is MIT.',
     name: '© 2026 Farid Gurbanov. The name “The Maestro” is not licensed.',
+    navLabel: 'More',
   },
 };
 

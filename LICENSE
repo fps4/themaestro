@@ -10,6 +10,7 @@ This repository is under two licences, one for each kind of content. The folder 
 | Templates and agent definitions | `templates/`, which includes `templates/agents/` | **MIT**, in full below and in `templates/LICENSE` |
 | Repository plumbing | `.github/`, `.gitignore`, `CLAUDE.md` | **MIT**, as the templates |
 | Code | `list/`, the function behind the website's email list, its tests and its Terraform | **MIT**, as the templates |
+| Typefaces | `site/public/fonts/`: Space Grotesk, Inter and JetBrains Mono, each by its own authors | **SIL Open Font License 1.1**, the text of each beside its files (`OFL-*.txt`) |
 
 ## CC BY-SA 4.0
 

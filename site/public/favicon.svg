@@ -1,1 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#1f2a44"/><path d="M7 23V9l9 9 9-9v14" fill="none" stroke="#f4efe6" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><style>@media (prefers-color-scheme: dark){.arc{stroke:#fff}.dot{fill:#9db8ff}}</style><path class="arc" d="M7 33 A17 17 0 0 1 41 33" fill="none" stroke="#14171A" stroke-width="5.5" stroke-linecap="round"/><circle class="dot" cx="24" cy="31" r="5" fill="#1D3FA8"/></svg>

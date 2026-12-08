@@ -93,7 +93,10 @@ const xx: Texts = {
   ...en,
   meta: { ...en.meta, title: 'XX-TITLE made up', description: 'XX-DESCRIPTION made up' },
   hero: { ...en.hero, headline: 'XX-HEADLINE made up', proof: ['XX-PROOF one.', 'XX-PROOF two.'] },
-  picture: { ...en.picture, strategy: { name: 'XX-STRATEGY', text: 'XX-STRATEGY-TEXT' } },
+  picture: {
+    ...en.picture,
+    build: en.picture.build.map((card, i) => (i === 0 ? { ...card, name: 'XX-STRATEGY', text: 'XX-STRATEGY-TEXT' } : card)),
+  },
 };
 export default xx;
 `,

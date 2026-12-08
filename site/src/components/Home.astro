@@ -16,48 +16,38 @@ const t = getTexts(lang);
   <section class="hero wrap">
     <p class="eyebrow">{t.hero.eyebrow}</p>
     <h1>{t.hero.headline}</h1>
+    <p class="lead">{t.hero.lead}</p>
     <p class="proof">
       {t.hero.proof.map((line) => <span>{line}</span>)}
     </p>
-    <div class="for">
-      <h2>{t.hero.forTitle}</h2>
-      <p>{t.hero.forText}</p>
-    </div>
-    <p class="status">{t.hero.status}</p>
-    <p class="read-on">
-      <span>{t.hero.readOn}</span>
-      <a class="button" href={t.links.repository.href}>{t.links.repository.label}</a>
-      <a class="button quiet" href={t.links.fieldNotes.href}>{t.links.fieldNotes.label}</a>
-    </p>
-  </section>
 
-  <div class="wrap">
-    <Picture texts={t.picture} />
-  </div>
-
-  <!-- Below the first screen: the email signup. A plain form, no script; it posts to the list. -->
-  <section class="signup wrap" id="signup" aria-labelledby="signup-title">
-    <h2 id="signup-title">{t.signup.title}</h2>
-    <p>{t.signup.intro}</p>
-    <form method="post" action={listFormAction}>
-      <label for="signup-email">{t.signup.emailLabel}</label>
-      <div class="signup-row">
-        <input id="signup-email" type="email" name="email" required autocomplete="email" />
+    <!-- The email signup. A plain form, no script; it posts to the list. -->
+    <div class="signup" id="signup" role="group" aria-label={t.signup.title}>
+      <form method="post" action={listFormAction}>
+        <div class="field">
+          <label for="signup-email">{t.signup.emailLabel}</label>
+          <input id="signup-email" type="email" name="email" required autocomplete="email" placeholder={t.signup.placeholder} />
+        </div>
         <!-- A field only a robot fills in; the list ignores a post that has it. Hidden by the stylesheet. -->
         <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
         <input type="hidden" name="lang" value={lang} />
         <button class="button" type="submit">{t.signup.button}</button>
-      </div>
-    </form>
-    <p class="signup-line">
-      {t.signup.line}
-      <a href={pageHref(lang, '/privacy/')}>{t.signup.privacyLink}</a>
-    </p>
+      </form>
+      <p class="signup-line">
+        {t.signup.line}
+        <a href={pageHref(lang, '/privacy/')}>{t.signup.privacyLink}</a>
+      </p>
+    </div>
   </section>
 
-  <section class="trust wrap" aria-labelledby="trust-title">
-    <h2 id="trust-title">{t.trust.title}</h2>
-    <p>{t.trust.intro}</p>
+  <Picture texts={t.picture} />
+
+  <section class="trust wrap section" id="trust" aria-labelledby="trust-title">
+    <div class="intro">
+      <h2 id="trust-title">{t.trust.title}</h2>
+      <p>{t.trust.intro}</p>
+      <p>{t.trust.status}</p>
+    </div>
     <table>
       <thead>
         <tr><th scope="col">{t.trust.partHeading}</th><th scope="col">{t.trust.labelHeading}</th></tr>
@@ -73,18 +63,34 @@ const t = getTexts(lang);
         }
       </tbody>
     </table>
-    <h3>{t.trust.labelsTitle}</h3>
-    <dl class="labels">
-      {
-        t.trust.labels.map((l) => (
-          <>
-            <dt>{l.name}</dt>
-            <dd>{l.means}</dd>
-          </>
-        ))
-      }
-    </dl>
-    <h3>{t.trust.notThisTitle}</h3>
-    <p>{t.trust.notThis}</p>
+    <div class="trust-notes">
+      <div>
+        <h3>{t.trust.labelsTitle}</h3>
+        <dl class="labels">
+          {
+            t.trust.labels.map((l) => (
+              <>
+                <dt class={`name-${l.kind}`}>{l.name}</dt>
+                <dd>{l.means}</dd>
+              </>
+            ))
+          }
+        </dl>
+      </div>
+      <div>
+        <h3>{t.trust.notThisTitle}</h3>
+        <p>{t.trust.notThis}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="open band" id="open" aria-labelledby="open-title">
+    <div class="wrap section">
+      <div class="intro">
+        <h2 id="open-title">{t.open.title}</h2>
+        <p>{t.open.text}</p>
+        <p><a class="more" href={t.links.licences.href}>{t.open.link}</a></p>
+      </div>
+    </div>
   </section>
 </Base>
