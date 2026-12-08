@@ -3,9 +3,14 @@
 // A language is added as one file in ./texts/ named by its code, plus one line in
 // languages.json. No layout, component or page is edited.
 
-export interface Node {
+/** One card of the picture: its small label, its name, one sentence and its gate. */
+export interface Card {
+  /** The small label above the name, set in capitals by the stylesheet. */
+  label: string;
   name: string;
   text: string;
+  /** The line at the foot: the gate the thing passes, or what follows it. */
+  gate: string;
 }
 
 export interface ListPageTexts {
@@ -26,56 +31,66 @@ export interface Texts {
   };
   header: {
     navLabel: string;
+    /** The links to sections of the first page; each is shown only where its section exists. */
+    picture: string;
+    trust: string;
+    open: string;
   };
   links: {
     repository: { label: string; href: string };
     fieldNotes: { label: string; href: string };
-    source: { label: string; href: string };
     licences: { label: string; href: string };
+    /** The label of the footer's link to the privacy page. */
+    privacy: string;
   };
   hero: {
+    /** The label line above the headline, set in capitals by the stylesheet. */
     eyebrow: string;
     headline: string;
-    /** The line under the headline, one entry per sentence. */
+    /** The paragraph that says what The Maestro is. */
+    lead: string;
+    /** The line under it, one entry per sentence. */
     proof: string[];
-    forTitle: string;
-    forText: string;
-    status: string;
-    readOn: string;
   };
   picture: {
     title: string;
     intro: string;
+    /** The label of the row of the build half, then its cards in order; the last one is drawn dark. */
     buildLabel: string;
+    build: Card[];
     runLabel: string;
-    chainLabel: string;
-    strategy: Node;
-    goals: Node;
-    useCases: Node;
-    stories: Node;
-    evidence: Node;
-    acceptance: Node;
-    decisions: Node & { relation: string };
-    incidents: Node & { relation: string };
+    run: Card[];
+    governance: { title: string; statements: string[] };
+    /** The sentence about decisions under the picture, in three parts so that the term can be set bold. */
+    decisions: { before: string; term: string; after: string };
+  };
+  open: {
+    title: string;
+    text: string;
+    /** The link after it, to the licence. */
+    link: string;
   };
   trust: {
     title: string;
     intro: string;
+    /** The date-stamped line on how much of the method is published. */
+    status: string;
     partHeading: string;
     labelHeading: string;
     /** `kind` picks the colour of the label, whatever the language it is written in. */
     rows: { part: string; label: string; kind: 'use' | 'trial' | 'idea' }[];
     labelsTitle: string;
-    labels: { name: string; means: string }[];
+    labels: { name: string; means: string; kind: 'use' | 'trial' | 'idea' }[];
     notThisTitle: string;
     notThis: string;
   };
   signup: {
+    /** The name of the signup for assistive technology; not drawn. */
     title: string;
-    /** What the signup is for, above the form. */
-    intro: string;
     /** The visible label of the address field. */
     emailLabel: string;
+    /** The example inside the empty field. */
+    placeholder: string;
     button: string;
     /** The line under the form: what is done with the address, who keeps it, how to leave. */
     line: string;
@@ -104,5 +119,7 @@ export interface Texts {
   footer: {
     licence: string;
     name: string;
+    /** The name of the footer's links, for assistive technology. */
+    navLabel: string;
   };
 }

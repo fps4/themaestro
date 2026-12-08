@@ -6,38 +6,48 @@ interface Props {
 }
 
 const { texts: p } = Astro.props;
-const chain = [p.strategy, p.goals, p.useCases, p.stories, p.evidence, p.acceptance];
+const rows = [
+  { id: 'row-build', label: p.buildLabel, cards: p.build, kind: 'build' },
+  { id: 'row-run', label: p.runLabel, cards: p.run, kind: 'run' },
+];
 ---
 
 <!-- Drawn from the texts of the page's language: HTML and CSS, not an image with words in it. -->
-<section class="picture" aria-labelledby="picture-title">
-  <h2 id="picture-title">{p.title}</h2>
-  <p class="picture-intro">{p.intro}</p>
-
-  <div class="map">
-    <p class="tag tag-build">{p.buildLabel}</p>
-    <ol class="chain" aria-label={p.chainLabel}>
-      {
-        chain.map((node) => (
-          <li class="node">
-            <strong>{node.name}</strong>
-            <span>{node.text}</span>
-          </li>
-        ))
-      }
-    </ol>
-
-    <div class="aside decisions">
-      <strong>{p.decisions.name}</strong>
-      <span>{p.decisions.text}</span>
-      <em>{p.decisions.relation}</em>
+<section class="picture band" id="picture" aria-labelledby="picture-title">
+  <div class="wrap section">
+    <div class="intro">
+      <h2 id="picture-title">{p.title}</h2>
+      <p>{p.intro}</p>
     </div>
 
-    <div class="aside incidents">
-      <p class="tag tag-run">{p.runLabel}</p>
-      <strong>{p.incidents.name}</strong>
-      <span>{p.incidents.text}</span>
-      <em>{p.incidents.relation}</em>
+    {
+      rows.map((row) => (
+        <>
+          <h3 class="row-label" id={row.id}>{row.label}</h3>
+          {/* A row of cards may be wider than the screen and then scrolls within itself: it is a region a keyboard can reach. */}
+          <div class="cards-scroll" role="region" aria-labelledby={row.id} tabindex="0">
+            <ol class={`cards cards-${row.kind}`}>
+              {row.cards.map((card, i) => (
+                <li class={row.kind === 'build' && i === row.cards.length - 1 ? 'card card-dark' : 'card'}>
+                  <p class="card-label">{card.label}</p>
+                  <h4 class="card-name">{card.name}</h4>
+                  <p class="card-text">{card.text}</p>
+                  <p class="card-gate">{card.gate}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </>
+      ))
+    }
+
+    <div class="governance">
+      <h3>{p.governance.title}</h3>
+      <ul>
+        {p.governance.statements.map((statement) => <li>{statement}</li>)}
+      </ul>
     </div>
+
+    <p class="decisions">{p.decisions.before}<strong>{p.decisions.term}</strong>{p.decisions.after}</p>
   </div>
 </section>
