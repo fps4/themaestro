@@ -363,6 +363,12 @@ ol {
   overflow: hidden;
 }
 
+.signup .signup-closed {
+  font-size: 16px;
+  color: var(--ink-2);
+  max-width: 620px;
+}
+
 .signup .signup-line {
   margin-top: -8px;
   font-size: 14px;

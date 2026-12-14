@@ -9,6 +9,7 @@ import { cpSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, sym
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { setListOpen } from './list-switch.mjs';
 
 const siteDir = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SKIP = new Set(['node_modules', 'dist', '.astro']);
@@ -23,6 +24,8 @@ before(() => {
     filter: (src) => !SKIP.has(src.slice(siteDir.length + 1).split('/')[0]),
   });
   symlinkSync(join(siteDir, 'node_modules'), join(work, 'node_modules'), 'dir');
+  // The first screen is checked with its form, so the switch is on in this copy; test/signup.test.mjs builds both states.
+  setListOpen(work, true);
   execFileSync(process.execPath, [join(work, 'node_modules/astro/bin/astro.mjs'), 'build'], {
     cwd: work,
     stdio: 'pipe',

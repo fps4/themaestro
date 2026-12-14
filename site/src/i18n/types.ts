@@ -96,12 +96,16 @@ export interface Texts {
     line: string;
     /** The link after that line to the privacy page. */
     privacyLink: string;
+    /** Shown in place of the form while the list is not open (`listOpen` in src/lib/list.ts). */
+    closed: string;
   };
   /** The page at /privacy, under the language's prefix. */
   privacy: {
     title: string;
     description: string;
     heading: string;
+    /** The first line while the list is not open (`listOpen` in src/lib/list.ts); not shown once it is. */
+    notOpen: string;
     intro: string;
     sections: { heading: string; paragraphs: string[] }[];
   };
