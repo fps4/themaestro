@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Picture from './Picture.astro';
 import { getTexts, pageHref } from '../i18n';
-import { listFormAction } from '../lib/list';
+import { listFormAction, listOpen } from '../lib/list';
 
 interface Props {
   lang: string;
@@ -21,23 +21,31 @@ const t = getTexts(lang);
       {t.hero.proof.map((line) => <span>{line}</span>)}
     </p>
 
-    <!-- The email signup. A plain form, no script; it posts to the list. -->
-    <div class="signup" id="signup" role="group" aria-label={t.signup.title}>
-      <form method="post" action={listFormAction}>
-        <div class="field">
-          <label for="signup-email">{t.signup.emailLabel}</label>
-          <input id="signup-email" type="email" name="email" required autocomplete="email" placeholder={t.signup.placeholder} />
+    <!-- The signup: a plain form, no script, that posts to the list; or, while the list is not open, one line. -->
+    {
+      listOpen ? (
+        <div class="signup" id="signup" role="group" aria-label={t.signup.title}>
+          <form method="post" action={listFormAction}>
+            <div class="field">
+              <label for="signup-email">{t.signup.emailLabel}</label>
+              <input id="signup-email" type="email" name="email" required autocomplete="email" placeholder={t.signup.placeholder} />
+            </div>
+            <!-- A field only a robot fills in; the list ignores a post that has it. Hidden by the stylesheet. -->
+            <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <input type="hidden" name="lang" value={lang} />
+            <button class="button" type="submit">{t.signup.button}</button>
+          </form>
+          <p class="signup-line">
+            {t.signup.line}
+            <a href={pageHref(lang, '/privacy/')}>{t.signup.privacyLink}</a>
+          </p>
         </div>
-        <!-- A field only a robot fills in; the list ignores a post that has it. Hidden by the stylesheet. -->
-        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
-        <input type="hidden" name="lang" value={lang} />
-        <button class="button" type="submit">{t.signup.button}</button>
-      </form>
-      <p class="signup-line">
-        {t.signup.line}
-        <a href={pageHref(lang, '/privacy/')}>{t.signup.privacyLink}</a>
-      </p>
-    </div>
+      ) : (
+        <div class="signup" id="signup">
+          <p class="signup-closed">{t.signup.closed}</p>
+        </div>
+      )
+    }
   </section>
 
   <Picture texts={t.picture} />

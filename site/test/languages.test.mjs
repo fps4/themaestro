@@ -16,6 +16,7 @@ import { tmpdir } from 'node:os';
 import { join, relative, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { checkLinks } from '../scripts/check-links.mjs';
+import { setListOpen } from './list-switch.mjs';
 
 const siteDir = join(dirname(fileURLToPath(import.meta.url)), '..');
 const SKIP = new Set(['node_modules', 'dist', '.astro']);
@@ -28,6 +29,8 @@ function copySite(to) {
     filter: (src) => !SKIP.has(src.slice(siteDir.length + 1).split('/')[0]),
   });
   symlinkSync(join(siteDir, 'node_modules'), join(to, 'node_modules'), 'dir');
+  // The signup is part of what a language brings; it is built with the switch on.
+  setListOpen(to, true);
 }
 
 function hashes(root) {

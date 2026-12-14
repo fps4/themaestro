@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { getTexts, pageHref } from '../i18n';
+import { listOpen } from '../lib/list';
 
 interface Props {
   lang: string;
@@ -14,6 +15,7 @@ const p = t.privacy;
 <Base lang={lang} path="/privacy/" title={p.title} description={p.description}>
   <article class="prose wrap">
     <h1>{p.heading}</h1>
+    {!listOpen && <p class="lead">{p.notOpen}</p>}
     <p class="lead">{p.intro}</p>
     {
       p.sections.map((s) => (

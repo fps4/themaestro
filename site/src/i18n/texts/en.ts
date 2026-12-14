@@ -166,11 +166,13 @@ const en: Texts = {
     button: 'Keep me posted',
     line: 'One email when a part of the method is added or changed, nothing else. Your address is used only for this list. The author keeps it, in Amazon Web Services in the EU. It is on the list only once you confirm it from the message you are sent, and every message has a link to leave.',
     privacyLink: 'How your address is kept',
+    closed: 'The list for news of the method is not open yet. Nothing is collected here.',
   },
   privacy: {
     title: 'Privacy · The Maestro',
     description: 'What happens to an email address left on themaestro.dev: who keeps it, where, for how long, and how to leave.',
     heading: 'Privacy',
+    notOpen: 'The list for news of the method is not open yet, and no address is collected on this site. What follows says what will happen to an address once it is.',
     intro: 'This page says what happens to the one thing the site asks for, an email address, and what the site itself does and does not do.',
     sections: [
       {
