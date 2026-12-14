@@ -80,7 +80,7 @@ The first page has a plain HTML form that posts an address to [the list](../list
 - **The policy names `font-src 'self'`** for the typefaces, and nothing else beyond `'self'` and the list: `test/design.test.mjs` fails if a directive is added or loosened.
 - **The hidden field** the list uses against robots is hidden by the class `hp` in the stylesheet, not by an inline style, which the policy refuses.
 - **The privacy page says only what the list's README shows.** If the list changes what it keeps, or for how long, change the page's texts with it.
-- **Until the list is deployed** the form posts to an address that does not answer yet.
+- **The form is shown only while `listOpen` in `src/lib/list.ts` is `true`.** It is `false` until the list answers at its address: the first page then shows no form and says the list is not open yet, the privacy page says the same, and the four pages stay built. Turning the signup on is the change of that one line, made once the list answers; `test/signup.test.mjs` builds the site in both states.
 
 ## How a merge reaches the domain
 
