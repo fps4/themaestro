@@ -171,7 +171,8 @@ test('the first screen reads in the design’s order, the signup field and butto
   ].map((needle) => hero.indexOf(needle));
   assert.ok(order.every((i) => i >= 0), 'every part is in the first section');
   assert.deepEqual(order, [...order].sort((a, b) => a - b));
-  assert.match(text(hero), /Agents draft\. People decide at gates\. Delivery is proven by evidence\./);
+  assert.match(text(hero), /From idea to live\. Compliant by design\. Yours to keep\./);
+  assert.match(text(hero), /People decide\. Agents build\. One record shows both\./);
 });
 
 test('the design’s colours are in the stylesheet, and the table of trust keeps its three labels', () => {
@@ -223,8 +224,8 @@ test('the header names only places that exist', () => {
   const nav = part(part(home(), 'header'), 'nav');
   const hrefs = [...nav.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
   assert.deepEqual(hrefs, [
-    '/#picture', '/#trust', '/#open', 'https://github.com/fps4/themaestro', 'https://faridgurbanov.com',
+    '/#how', '/#picture', '/#trust', '/#open', 'https://github.com/fps4/themaestro', 'https://faridgurbanov.com',
   ]);
   const html = home();
-  for (const id of ['picture', 'trust', 'open']) assert.match(html, new RegExp(`id="${id}"`));
+  for (const id of ['how', 'picture', 'trust', 'open']) assert.match(html, new RegExp(`id="${id}"`));
 });

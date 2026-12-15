@@ -32,6 +32,7 @@ export interface Texts {
   header: {
     navLabel: string;
     /** The links to sections of the first page; each is shown only where its section exists. */
+    how: string;
     picture: string;
     trust: string;
     open: string;
@@ -51,6 +52,18 @@ export interface Texts {
     lead: string;
     /** The line under it, one entry per sentence. */
     proof: string[];
+    /** The line that says the page describes where it is going, ending in a link to the table of trust. */
+    state: string;
+    stateLink: string;
+  };
+  /** The four roles, each a card, and who answers for what. */
+  how: {
+    title: string;
+    intro: string;
+    roles: Card[];
+    answers: { title: string; statements: string[] };
+    /** What of the promise holds today. */
+    today: string;
   };
   picture: {
     title: string;
@@ -64,6 +77,10 @@ export interface Texts {
     /** The sentence about decisions under the picture, in three parts so that the term can be set bold. */
     decisions: { before: string; term: string; after: string };
   };
+  /** Who it is for and where it starts, as paragraphs. */
+  who: { title: string; paragraphs: string[] };
+  /** Ownership, entry and exit, each a card, and the note on shared parts. */
+  yours: { title: string; intro: string; points: Card[]; note: string };
   open: {
     title: string;
     text: string;

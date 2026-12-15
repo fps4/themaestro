@@ -1,18 +1,46 @@
-# Build and run products with agents, under governance.
+# From idea to live. Compliant by design. Yours to keep.
 
-**Agents draft. People decide at gates. Delivery is proven by evidence.**
+**People decide. Agents build. One record shows both.**
 
-> The Maestro is a method: an operating model for products that are built and run with agents. This repository is where it is written down. As of 2026-12-07 only its structure exists; the pages are still to come, and the [list below](#what-is-still-to-come) says which.
+> The Maestro is one place where a product owner decides what is built, an expert answers for how, and agents build and run it under the standards in force. This repository is where its method is written down. It says where The Maestro is going: what runs today and what is still an idea is in [the table below](#how-much-to-trust-each-part). As of 2026-12-15 only the method's structure exists here; the pages are still to come, and the [list below](#what-is-still-to-come) says which.
 
 ## The thesis
 
-When agents can write most of the code, a change costs little and changes arrive in volume. The questions that stay expensive are the old ones: why was this built, who agreed to it, and did it work once it was live? A tracker built for people assumes people do the work. An agent tool assumes nobody has to ask permission. What watches production usually stands apart from both. The three do not share a record, so nobody can follow a reason from the strategy down to the incident it caused.
+Nobody has to understand an engine to drive a car. To have software of its own, an organisation still has to understand how software is made: it hires engineers before it knows what the product is worth, or it takes a tool that builds quickly and answers for nothing.
 
-The Maestro's answer is one record that runs from strategy to incident, and three rules that hold along all of it:
+Agents change the cost of a change, not the questions around it. When agents can write most of the code, changes arrive in volume, and the questions that stay expensive are the old ones: why was this built, who agreed to it, was it held to the rules it is under, and did it work once it was live?
+
+The Maestro's answer is four roles, each answering for one thing, and one record that holds what they did.
+
+| Role | What it does | Answers for |
+|---|---|---|
+| **The owner** | Knows the work the product is for. Says what is wanted, and approves each requirement in plain language before anything is built. | What is built |
+| **The expert** | An architect or engineer who knows the field. Reviews the design and the choices that are hard to undo. The organisation's own, or one from outside. | How it is built |
+| **Agents** | Write the stories, the code, the reviews and the analyses, each under an identity of its own, and only inside what a person approved. | Nothing: they are held to the approved story and the rules |
+| **The platform** | Keeps the controls a change must pass, and one record of who approved what, which rule it was held to and what went live. | The controls and the record |
+
+Three rules hold along all of the record:
 
 1. **Agents draft.** An agent may write the story, the code, the review and the analysis. It acts under an identity of its own, so the record says that an agent did it, and which one.
 2. **People decide at gates.** A gate is a named point where a version of something is accepted, sent back or rejected. Only a person passes it. An agent can propose; it cannot decide.
 3. **Delivery is proven by evidence.** A story is not done because someone says so. It is done when the facts say so: the change merged, the deploy ran, the check afterwards passed.
+
+### Who answers for what
+
+- **The platform answers for the build:** every change that goes live has passed the controls for the standards in force, and the record shows it.
+- **The organisation answers for the use:** which standards apply to its product, and what it asks for.
+
+That is the promise it is built towards. Today the record shows who approved each change and which story it traces to. A control that checks a standard on every change is still an idea: the library lists rules and does not enforce them. What the method says about a law or a standard is a reading, not legal advice.
+
+### Who it is for, and where it starts
+
+Organisations that need software of their own and have little engineering capacity: a product owner who knows the work, with an expert beside them. It also fits a team of engineers that already builds with agents and has to account for every change.
+
+It starts in care. Care organisations are short of people, their software handles some of the most sensitive data there is, and the rules they are under keep growing. That is where speed and control pull hardest against each other. Nobody in care has been asked yet: care is a choice of where to look first, not a market that has answered.
+
+### Yours to keep
+
+What is built belongs to the organisation that asked for it: the repository, the code and the record of every decision, written in ordinary, widely used technology. It can start with one product and one owner, and it can stop and keep all three. Parts that experts publish for others to build on are an idea; what a licence for such a part says, and who answers when one fails, is still to be set.
 
 The method has two halves, building a product and running it, held in the same record. Governance is not a third half beside them. It is what runs through both.
 
@@ -71,8 +99,16 @@ Nothing here is claimed as proven. Each named part carries one label, and where 
 | Gates that only a person passes | in trial |
 | Specialist agents, each with its own identity and limits | in trial |
 | Delivery proven by merge and deploy | in trial |
+| A change merged by rule when it traces to a story a person approved | in trial |
 | Standards held in a library and adopted by product | idea |
 | The run half: signals, incidents, cause analyses | idea |
+| A seat for a product owner who has never worked with code | idea |
+| Experts from outside the organisation | idea |
+| Controls that check a standard on every change | idea |
+| Parts that experts publish and others build on | idea |
+| Leaving with the product, its repository and its record | idea |
+
+As of 2026-12-15 the author uses it every day on products of the author's own, as the only owner and the only expert. There is no customer and no second organisation.
 
 The run half and the standards are the youngest parts and, for now, rank as ideas however much they have been used. When a page shows what ran and what came of it, its label is raised on that page and here.
 
