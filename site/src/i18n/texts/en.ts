@@ -13,7 +13,7 @@ const en: Texts = {
     navLabel: 'Site',
     how: 'How it works',
     picture: 'The picture',
-    trust: 'How much to trust',
+    stands: 'Where it stands',
     open: 'What is open',
   },
   links: {
@@ -31,8 +31,8 @@ const en: Texts = {
       'Agents build.',
       'One record shows both.',
     ],
-    state: 'This page says where The Maestro is going. What runs today and what is still an idea is in the table further down:',
-    stateLink: 'how much to trust each part',
+    state: 'This page says where The Maestro is going. What runs today and what does not exist yet is further down:',
+    stateLink: 'where it stands',
   },
   how: {
     title: 'How it works',
@@ -195,46 +195,30 @@ const en: Texts = {
     text: 'The method is open: its model, principles, practices, templates and example are written in the repository as they are published, under open licences. The software that runs it is not published here.',
     link: 'How to use and share it',
   },
-  trust: {
-    title: 'How much to trust each part',
+  stands: {
+    title: 'Where it stands',
     intro:
-      'Nothing here is claimed as proven. Each named part carries one label, and where there was doubt the weaker label was taken. This is the same table as in the repository.',
-    status:
-      'As of 2026-12-15 the author uses it every day on products of the author’s own, as the only owner and the only expert. There is no customer and no second organisation. Of the method, only the structure is published; its pages arrive one at a time, and each says how much it can be trusted.',
-    partHeading: 'Part',
-    labelHeading: 'Label',
-    rows: [
-      {
-        part: 'One record from strategy to story, with decisions that stories follow',
-        label: 'in trial', kind: 'trial',
-      },
-      { part: 'Gates that only a person passes', label: 'in trial', kind: 'trial' },
-      { part: 'Specialist agents, each with its own identity and limits', label: 'in trial', kind: 'trial' },
-      { part: 'Delivery proven by merge and deploy', label: 'in trial', kind: 'trial' },
-      { part: 'A change merged by rule when it traces to a story a person approved', label: 'in trial', kind: 'trial' },
-      { part: 'Standards held in a library and adopted by product', label: 'idea', kind: 'idea' },
-      { part: 'The run half: signals, incidents, cause analyses', label: 'idea', kind: 'idea' },
-      { part: 'A seat for a product owner who has never worked with code', label: 'idea', kind: 'idea' },
-      { part: 'Experts from outside the organisation', label: 'idea', kind: 'idea' },
-      { part: 'Controls that check a standard on every change', label: 'idea', kind: 'idea' },
-      { part: 'Parts that experts publish and others build on', label: 'idea', kind: 'idea' },
-      { part: 'Leaving with the product, its repository and its record', label: 'idea', kind: 'idea' },
+      'As of 2026-12-15 the author uses The Maestro every day on products of the author’s own, as the only owner and the only expert. There is no customer and no second organisation. Nothing here is claimed as proven.',
+    todayTitle: 'Runs today',
+    today: [
+      'One record from strategy to story, with decisions that stories follow',
+      'Gates that only a person passes',
+      'Agents that work under identities of their own',
+      'A change merged by rule when it traces to a story a person approved',
+      'Delivery proven by merge and deploy',
     ],
-    labelsTitle: 'What the labels mean',
-    labels: [
-      {
-        name: 'in use',
-        means:
-          'It has run on a real product since a date the page states. Even then it is the author’s experience, not a measured result.',
-        kind: 'use',
-      },
-      { name: 'in trial', means: 'It is being run now and has not yet been judged.', kind: 'trial' },
-      {
-        name: 'idea',
-        means: 'It is a position the author holds and has not yet run.',
-        kind: 'idea',
-      },
+    notYetTitle: 'Not there yet',
+    notYet: [
+      'A seat for a product owner who has never worked with code',
+      'Experts from outside the organisation',
+      'Controls that check a standard on every change: the library lists rules and enforces none',
+      'Parts that experts publish and others build on',
+      'Leaving with the product, its repository and its record, tried once',
+      'The run half: signals, incidents, cause analyses',
     ],
+    more: 'What runs today is in trial and not yet judged; what is not there yet is an idea. The label of each part is in the repository:',
+    moreLink: 'how much to trust each part',
+    moreHref: 'https://github.com/fps4/themaestro#how-much-to-trust-each-part',
     notThisTitle: 'What this is not',
     notThis:
       'The method speaks of running a product with agents. A reader who arrives looking for anomaly detection over telemetry will not find it here. And what it says about a law or a standard is a reading, not legal advice: which rules apply to a product stays the organisation’s to decide.',

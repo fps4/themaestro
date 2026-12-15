@@ -541,6 +541,37 @@ ol {
   color: var(--ink-2);
 }
 
+/* Where it stands: two short lists side by side, one under the other on a narrow screen */
+.stands-lists {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px 48px;
+}
+
+.stands-lists h3,
+.stands-note h3 {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.stands-lists ul {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-left: 18px;
+  list-style: disc;
+  color: var(--ink-2);
+}
+
+.stands-note p {
+  color: var(--ink-2);
+  max-width: 700px;
+}
+
 /* How much to trust each part */
 
 .trust table {
