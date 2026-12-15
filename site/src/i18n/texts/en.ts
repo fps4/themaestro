@@ -13,7 +13,7 @@ const en: Texts = {
     navLabel: 'Site',
     how: 'How it works',
     picture: 'The picture',
-    stands: 'Where it stands',
+    stands: 'What runs today',
     open: 'What is open',
   },
   links: {
@@ -32,7 +32,7 @@ const en: Texts = {
       'One record shows both.',
     ],
     state: 'This page says where The Maestro is going. What runs today and what does not exist yet is further down:',
-    stateLink: 'where it stands',
+    stateLink: 'what runs today',
   },
   how: {
     title: 'How it works',
@@ -158,7 +158,7 @@ const en: Texts = {
     },
   },
   who: {
-    title: 'Who it is for, and where it starts',
+    title: 'Who it is for',
     paragraphs: [
       'Organisations that need software of their own and have little engineering capacity: a product owner who knows the work, with an expert beside them. It also fits a team of engineers that already builds with agents and has to account for every change.',
       'It starts in care. Care organisations are short of people, their software handles some of the most sensitive data there is, and the rules they are under keep growing. That is where speed and control pull hardest against each other.',
@@ -196,7 +196,7 @@ const en: Texts = {
     link: 'How to use and share it',
   },
   stands: {
-    title: 'Where it stands',
+    title: 'What runs today, and what does not yet',
     intro:
       'As of 2026-12-15 the author uses The Maestro every day on products of the author’s own, as the only owner and the only expert. There is no customer and no second organisation. Nothing here is claimed as proven.',
     todayTitle: 'Runs today',
