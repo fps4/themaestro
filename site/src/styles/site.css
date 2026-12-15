@@ -278,6 +278,18 @@ ol {
   color: var(--blue);
 }
 
+/* The line that says the page describes where it is going */
+.hero-note {
+  font-size: 15px;
+  color: var(--muted);
+  max-width: 720px;
+}
+
+/* Who answers for what: one statement a line */
+.answers ul {
+  flex-direction: column;
+}
+
 /* The signup: the form, and the line under it */
 
 .signup {
@@ -436,8 +448,13 @@ ol {
   grid-template-columns: repeat(6, minmax(150px, 1fr));
 }
 
-.cards-run {
+.cards-run,
+.cards-roles {
   grid-template-columns: repeat(4, minmax(170px, 1fr));
+}
+
+.cards-points {
+  grid-template-columns: repeat(3, minmax(200px, 1fr));
 }
 
 .card {

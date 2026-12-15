@@ -20,6 +20,10 @@ const t = getTexts(lang);
     <p class="proof">
       {t.hero.proof.map((line) => <span>{line}</span>)}
     </p>
+    <p class="hero-note">
+      {t.hero.state}
+      <a href={pageHref(lang, '/#trust')}>{t.hero.stateLink}</a>
+    </p>
 
     <!-- The signup: a plain form, no script, that posts to the list; or, while the list is not open, one line. -->
     {
@@ -48,7 +52,66 @@ const t = getTexts(lang);
     }
   </section>
 
+  <section class="how wrap section" id="how" aria-labelledby="how-title">
+    <div class="intro">
+      <h2 id="how-title">{t.how.title}</h2>
+      <p>{t.how.intro}</p>
+    </div>
+    <div class="cards-scroll" role="region" aria-labelledby="how-title" tabindex="0">
+      <ol class="cards cards-roles">
+        {
+          t.how.roles.map((card) => (
+            <li class="card">
+              <p class="card-label">{card.label}</p>
+              <h3 class="card-name">{card.name}</h3>
+              <p class="card-text">{card.text}</p>
+              <p class="card-gate">{card.gate}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+    <div class="governance answers">
+      <h3>{t.how.answers.title}</h3>
+      <ul>
+        {t.how.answers.statements.map((statement) => <li>{statement}</li>)}
+      </ul>
+    </div>
+    <p class="decisions">{t.how.today}</p>
+  </section>
+
   <Picture texts={t.picture} />
+
+  <section class="who wrap section" id="who" aria-labelledby="who-title">
+    <div class="intro">
+      <h2 id="who-title">{t.who.title}</h2>
+      {t.who.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+    </div>
+  </section>
+
+  <section class="yours band" id="yours" aria-labelledby="yours-title">
+    <div class="wrap section">
+      <div class="intro">
+        <h2 id="yours-title">{t.yours.title}</h2>
+        <p>{t.yours.intro}</p>
+      </div>
+      <div class="cards-scroll" role="region" aria-labelledby="yours-title" tabindex="0">
+        <ol class="cards cards-points">
+          {
+            t.yours.points.map((card) => (
+              <li class="card">
+                <p class="card-label">{card.label}</p>
+                <h3 class="card-name">{card.name}</h3>
+                <p class="card-text">{card.text}</p>
+                <p class="card-gate">{card.gate}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+      <p class="decisions">{t.yours.note}</p>
+    </div>
+  </section>
 
   <section class="trust wrap section" id="trust" aria-labelledby="trust-title">
     <div class="intro">

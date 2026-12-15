@@ -34,7 +34,7 @@ src/
     texts/en.ts      every sentence a visitor reads, the picture's cards, the title and description
     index.ts         the list, the texts by language, and pageHref(), the one helper for links
   layouts/Base.astro the page's head, header (with the fermata mark) and footer; declares its language from the list
-  components/        the page, its picture (two rows of cards and the governance band) and its signup form, the privacy page and the list's pages, drawn from the texts as HTML and CSS
+  components/        the page (the four roles, who it is for, what stays the organisation's), its picture (two rows of cards and the governance band) and its signup form, the privacy page and the list's pages, drawn from the texts as HTML and CSS
   lib/list.ts        the one place that holds the form's address and the paths of the list's four pages
   pages/index.astro  the default language, at /
   pages/privacy.astro, pages/[...list].astro   the privacy page and the list's pages, in the default language

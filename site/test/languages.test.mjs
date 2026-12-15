@@ -121,13 +121,13 @@ export default xx;
   assert.match(xx, /content="XX-DESCRIPTION made up"/);
   assert.match(xx, /XX-HEADLINE made up/);
   assert.match(xx, /XX-STRATEGY-TEXT/, 'the labels of the picture come from the language');
-  assert.doesNotMatch(xx, /Build and run products with agents/, 'no English left in the page');
+  assert.doesNotMatch(xx, /From idea to live/, 'no English left in the page');
   assert.match(xx, /<a class="brand" href="\/xx\/">/, 'links go through the helper and stay in the language');
 
   // English: still at the address it had.
   const en = page(dir);
   assert.match(en, /<html lang="en"/);
-  assert.match(en, /Build and run products with agents, under governance\./);
+  assert.match(en, /From idea to live\. Compliant by design\. Yours to keep\./);
   assert.match(en, /<a class="brand" href="\/">/);
 
   // The other versions are named, in both pages.

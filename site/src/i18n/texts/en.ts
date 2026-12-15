@@ -5,12 +5,13 @@ const en: Texts = {
   skipToContent: 'Skip to the content',
   meta: {
     siteName: 'The Maestro',
-    title: 'The Maestro · Build and run products with agents, under governance.',
+    title: 'The Maestro · From idea to live. Compliant by design. Yours to keep.',
     description:
-      'The Maestro is a method: an operating model for products that are built and run with agents. Agents draft. People decide at gates. Delivery is proven by evidence.',
+      'The Maestro is one place where a product owner decides what is built, an expert answers for how, and agents build and run it under the standards in force. People decide. Agents build. One record shows both.',
   },
   header: {
     navLabel: 'Site',
+    how: 'How it works',
     picture: 'The picture',
     trust: 'How much to trust',
     open: 'What is open',
@@ -22,19 +23,59 @@ const en: Texts = {
     privacy: 'Privacy',
   },
   hero: {
-    eyebrow: 'An open method for agentic product development',
-    headline: 'Build and run products with agents, under governance.',
-    lead: 'The Maestro is an operating model for teams that let agents do real work on real products: one record from strategy to incident, where agents do the work, people hold the decisions, and evidence says what is true.',
+    eyebrow: 'For organisations that need software of their own and have few engineers',
+    headline: 'From idea to live. Compliant by design. Yours to keep.',
+    lead: 'Nobody has to understand an engine to drive a car. To have software of its own, an organisation still has to understand how software is made. The Maestro is one place where a product owner decides what is built, an expert answers for how, and agents build and run it under the standards in force. The organisation owns what comes out.',
     proof: [
-      'Agents draft.',
-      'People decide at gates.',
-      'Delivery is proven by evidence.',
+      'People decide.',
+      'Agents build.',
+      'One record shows both.',
     ],
+    state: 'This page says where The Maestro is going. What runs today and what is still an idea is in the table further down:',
+    stateLink: 'how much to trust each part',
+  },
+  how: {
+    title: 'How it works',
+    intro: 'Four roles, and each answers for one thing. None of them has to do another’s work.',
+    roles: [
+      {
+        label: 'Decides',
+        name: 'The owner',
+        text: 'Knows the work the product is for. Says what is wanted, and approves each requirement in plain language before anything is built.',
+        gate: 'Answers for: what is built',
+      },
+      {
+        label: 'Guides',
+        name: 'The expert',
+        text: 'An architect or engineer who knows the field. Reviews the design and the choices that are hard to undo. The organisation’s own, or one from outside.',
+        gate: 'Answers for: how it is built',
+      },
+      {
+        label: 'Build and run',
+        name: 'Agents',
+        text: 'Write the stories, the code, the reviews and the analyses, each under an identity of its own, and only inside what a person approved.',
+        gate: 'Held to: the approved story and the rules',
+      },
+      {
+        label: 'Holds',
+        name: 'The platform',
+        text: 'Keeps the controls a change must pass, and one record of who approved what, which rule it was held to and what went live.',
+        gate: 'Answers for: the controls and the record',
+      },
+    ],
+    answers: {
+      title: 'Who answers for what',
+      statements: [
+        'The platform answers for the build: every change that goes live has passed the controls for the standards in force, and the record shows it',
+        'The organisation answers for the use: which standards apply to its product, and what it asks for',
+      ],
+    },
+    today: 'That is the promise it is built towards. Today the record shows who approved each change and which story it traces to. A control that checks a standard on every change is still an idea: the library lists rules and does not enforce them.',
   },
   picture: {
     title: 'The picture',
     intro:
-      'Building and running are one record. Every piece of work traces up to why it exists and down to the deploy that proves it, and what goes wrong in production comes back as work.',
+      'One record holds it together, for building and for running. Every piece of work traces up to why it exists and down to the deploy that proves it, and what goes wrong in production comes back as work.',
     buildLabel: 'Build',
     build: [
       {
@@ -116,6 +157,39 @@ const en: Texts = {
       after: ' records a choice that shapes what is built or how it is run, and work follows it.',
     },
   },
+  who: {
+    title: 'Who it is for, and where it starts',
+    paragraphs: [
+      'Organisations that need software of their own and have little engineering capacity: a product owner who knows the work, with an expert beside them. It also fits a team of engineers that already builds with agents and has to account for every change.',
+      'It starts in care. Care organisations are short of people, their software handles some of the most sensitive data there is, and the rules they are under keep growing. That is where speed and control pull hardest against each other.',
+      'Nobody in care has been asked yet. Care is a choice of where to look first, not a market that has answered.',
+    ],
+  },
+  yours: {
+    title: 'Yours to keep',
+    intro: 'What is built belongs to the organisation that asked for it, and it can leave with it.',
+    points: [
+      {
+        label: 'Ownership',
+        name: 'Yours',
+        text: 'The repository, the code and the record of every decision are the organisation’s own, written in ordinary, widely used technology.',
+        gate: 'By contract',
+      },
+      {
+        label: 'Easy in',
+        name: 'Start small',
+        text: 'Begin with one product and one owner. The organisation’s own architect can be the expert, or one is found for it.',
+        gate: 'No team to hire first',
+      },
+      {
+        label: 'Easy out',
+        name: 'Leave with everything',
+        text: 'Stop, and the product, its repository and its record stay with the organisation. Any engineer can take it from there.',
+        gate: 'Nothing held back',
+      },
+    ],
+    note: 'Parts that experts publish for others to build on are an idea. What a licence for such a part says, and who answers when one fails, is still to be set.',
+  },
   open: {
     title: 'What is open',
     text: 'The method is open: its model, principles, practices, templates and example are written in the repository as they are published, under open licences. The software that runs it is not published here.',
@@ -126,7 +200,7 @@ const en: Texts = {
     intro:
       'Nothing here is claimed as proven. Each named part carries one label, and where there was doubt the weaker label was taken. This is the same table as in the repository.',
     status:
-      'As of 2026-12-07 only the structure of the method is published. Its pages arrive one at a time, and each says how much it can be trusted.',
+      'As of 2026-12-15 the author uses it every day on products of the author’s own, as the only owner and the only expert. There is no customer and no second organisation. Of the method, only the structure is published; its pages arrive one at a time, and each says how much it can be trusted.',
     partHeading: 'Part',
     labelHeading: 'Label',
     rows: [
@@ -137,8 +211,14 @@ const en: Texts = {
       { part: 'Gates that only a person passes', label: 'in trial', kind: 'trial' },
       { part: 'Specialist agents, each with its own identity and limits', label: 'in trial', kind: 'trial' },
       { part: 'Delivery proven by merge and deploy', label: 'in trial', kind: 'trial' },
+      { part: 'A change merged by rule when it traces to a story a person approved', label: 'in trial', kind: 'trial' },
       { part: 'Standards held in a library and adopted by product', label: 'idea', kind: 'idea' },
       { part: 'The run half: signals, incidents, cause analyses', label: 'idea', kind: 'idea' },
+      { part: 'A seat for a product owner who has never worked with code', label: 'idea', kind: 'idea' },
+      { part: 'Experts from outside the organisation', label: 'idea', kind: 'idea' },
+      { part: 'Controls that check a standard on every change', label: 'idea', kind: 'idea' },
+      { part: 'Parts that experts publish and others build on', label: 'idea', kind: 'idea' },
+      { part: 'Leaving with the product, its repository and its record', label: 'idea', kind: 'idea' },
     ],
     labelsTitle: 'What the labels mean',
     labels: [
@@ -157,7 +237,7 @@ const en: Texts = {
     ],
     notThisTitle: 'What this is not',
     notThis:
-      'The method speaks of running a product with agents. A reader who arrives looking for anomaly detection over telemetry will not find it here.',
+      'The method speaks of running a product with agents. A reader who arrives looking for anomaly detection over telemetry will not find it here. And what it says about a law or a standard is a reading, not legal advice: which rules apply to a product stays the organisation’s to decide.',
   },
   signup: {
     title: 'Hear when a part is added or changed',
