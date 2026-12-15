@@ -175,15 +175,17 @@ test('the first screen reads in the design’s order, the signup field and butto
   assert.match(text(hero), /People decide\. Agents build\. One record shows both\./);
 });
 
-test('the design’s colours are in the stylesheet, and the table of trust keeps its three labels', () => {
+test('the design’s colours are in the stylesheet, and the page says where it stands in two lists, with the labels one link away', () => {
   const css = stylesheets().map((f) => readFileSync(f, 'utf8')).join('\n').toLowerCase();
   for (const hex of ['#fafaf8', '#14171a', '#1d3fa8', '#e2e4e8', '#c9cdd4', '#0b5d3b', '#e3f3eb', '#7a4a00', '#fbefd5', '#3a4150']) {
     assert.ok(css.includes(hex), `${hex} is used`);
   }
   const html = home();
-  assert.match(html, /class="label label-trial">in trial</);
-  assert.match(html, /class="label label-idea">idea</);
-  assert.match(html, /<dt class="name-use">in use<\/dt>/, 'the label that no part has yet is still explained');
+  assert.match(html, /id="stands"/);
+  assert.match(text(html), /Runs today/);
+  assert.match(text(html), /Not there yet/);
+  assert.match(html, /href="https:\/\/github\.com\/fps4\/themaestro#how-much-to-trust-each-part"/, 'the labels are one link away');
+  assert.doesNotMatch(html, /<table/, 'the table of labels is not on the page');
 });
 
 test('nothing is published that does not exist yet: no placeholder, no empty section, no link to one', () => {
@@ -224,8 +226,8 @@ test('the header names only places that exist', () => {
   const nav = part(part(home(), 'header'), 'nav');
   const hrefs = [...nav.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
   assert.deepEqual(hrefs, [
-    '/#how', '/#picture', '/#trust', '/#open', 'https://github.com/fps4/themaestro', 'https://faridgurbanov.com',
+    '/#how', '/#picture', '/#stands', '/#open', 'https://github.com/fps4/themaestro', 'https://faridgurbanov.com',
   ]);
   const html = home();
-  for (const id of ['how', 'picture', 'trust', 'open']) assert.match(html, new RegExp(`id="${id}"`));
+  for (const id of ['how', 'picture', 'stands', 'open']) assert.match(html, new RegExp(`id="${id}"`));
 });

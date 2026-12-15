@@ -34,7 +34,7 @@ export interface Texts {
     /** The links to sections of the first page; each is shown only where its section exists. */
     how: string;
     picture: string;
-    trust: string;
+    stands: string;
     open: string;
   };
   links: {
@@ -52,7 +52,7 @@ export interface Texts {
     lead: string;
     /** The line under it, one entry per sentence. */
     proof: string[];
-    /** The line that says the page describes where it is going, ending in a link to the table of trust. */
+    /** The line that says the page describes where it is going, ending in a link to the section on where it stands. */
     state: string;
     stateLink: string;
   };
@@ -87,17 +87,19 @@ export interface Texts {
     /** The link after it, to the licence. */
     link: string;
   };
-  trust: {
+  /** What runs today and what is not there yet, as two short lists, with a link to the labels in the repository. */
+  stands: {
     title: string;
+    /** The date-stamped line on who uses it. */
     intro: string;
-    /** The date-stamped line on how much of the method is published. */
-    status: string;
-    partHeading: string;
-    labelHeading: string;
-    /** `kind` picks the colour of the label, whatever the language it is written in. */
-    rows: { part: string; label: string; kind: 'use' | 'trial' | 'idea' }[];
-    labelsTitle: string;
-    labels: { name: string; means: string; kind: 'use' | 'trial' | 'idea' }[];
+    todayTitle: string;
+    today: string[];
+    notYetTitle: string;
+    notYet: string[];
+    /** The sentence before the link to the repository's table of labels, the link's text and its address. */
+    more: string;
+    moreLink: string;
+    moreHref: string;
     notThisTitle: string;
     notThis: string;
   };

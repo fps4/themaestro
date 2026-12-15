@@ -22,7 +22,7 @@ const t = getTexts(lang);
     </p>
     <p class="hero-note">
       {t.hero.state}
-      <a href={pageHref(lang, '/#trust')}>{t.hero.stateLink}</a>
+      <a href={pageHref(lang, '/#stands')}>{t.hero.stateLink}</a>
     </p>
 
     <!-- The signup: a plain form, no script, that posts to the list; or, while the list is not open, one line. -->
@@ -113,45 +113,32 @@ const t = getTexts(lang);
     </div>
   </section>
 
-  <section class="trust wrap section" id="trust" aria-labelledby="trust-title">
+  <section class="stands wrap section" id="stands" aria-labelledby="stands-title">
     <div class="intro">
-      <h2 id="trust-title">{t.trust.title}</h2>
-      <p>{t.trust.intro}</p>
-      <p>{t.trust.status}</p>
+      <h2 id="stands-title">{t.stands.title}</h2>
+      <p>{t.stands.intro}</p>
     </div>
-    <table>
-      <thead>
-        <tr><th scope="col">{t.trust.partHeading}</th><th scope="col">{t.trust.labelHeading}</th></tr>
-      </thead>
-      <tbody>
-        {
-          t.trust.rows.map((row) => (
-            <tr>
-              <td>{row.part}</td>
-              <td><span class={`label label-${row.kind}`}>{row.label}</span></td>
-            </tr>
-          ))
-        }
-      </tbody>
-    </table>
-    <div class="trust-notes">
+    <div class="stands-lists">
       <div>
-        <h3>{t.trust.labelsTitle}</h3>
-        <dl class="labels">
-          {
-            t.trust.labels.map((l) => (
-              <>
-                <dt class={`name-${l.kind}`}>{l.name}</dt>
-                <dd>{l.means}</dd>
-              </>
-            ))
-          }
-        </dl>
+        <h3>{t.stands.todayTitle}</h3>
+        <ul>
+          {t.stands.today.map((item) => <li>{item}</li>)}
+        </ul>
       </div>
       <div>
-        <h3>{t.trust.notThisTitle}</h3>
-        <p>{t.trust.notThis}</p>
+        <h3>{t.stands.notYetTitle}</h3>
+        <ul>
+          {t.stands.notYet.map((item) => <li>{item}</li>)}
+        </ul>
       </div>
+    </div>
+    <p class="decisions">
+      {t.stands.more}
+      <a href={t.stands.moreHref}>{t.stands.moreLink}</a>
+    </p>
+    <div class="stands-note">
+      <h3>{t.stands.notThisTitle}</h3>
+      <p>{t.stands.notThis}</p>
     </div>
   </section>
 
