@@ -318,13 +318,52 @@ describe('AC-10 · the function’s own role reaches only what it needs', () => 
 });
 
 describe('AC-8 · only this repository’s main branch can assume the role', () => {
-  it('trusts GitHub’s identity provider for this repository’s main branch, exactly', () => {
+  const SUBJECT_KEY = 'token.actions.githubusercontent.com:sub';
+  // The subject GitHub issues this repository: the organisation's id (370255631) and the
+  // repository's (1487583420) stand beside the names, and the name is written as a wildcard.
+  const SUBJECT = 'repo:themaestro-dev@370255631/*@1487583420:ref:refs/heads/main';
+  // IAM's StringLike: * and ? only, and the case matters.
+  const like = (pattern, value) => new RegExp(`^${pattern.replace(/[.+^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*').replace(/\?/g, '.')}$`).test(value);
+
+  it('trusts GitHub’s identity provider for this repository’s main branch, by its immutable subject', () => {
     assert.equal(trust.Statement.length, 1);
     const [statement] = trust.Statement;
     assert.equal(statement.Action, 'sts:AssumeRoleWithWebIdentity');
-    assert.deepEqual(Object.keys(statement.Condition), ['StringEquals']);
-    assert.equal(statement.Condition.StringEquals['token.actions.githubusercontent.com:sub'], 'repo:fps4/themaestro:ref:refs/heads/main');
+    assert.deepEqual(Object.keys(statement.Condition).sort(), ['StringEquals', 'StringLike']);
+    assert.equal(statement.Condition.StringLike[SUBJECT_KEY], SUBJECT);
     assert.equal(statement.Condition.StringEquals['token.actions.githubusercontent.com:aud'], 'sts.amazonaws.com');
-    assert.ok(!JSON.stringify(trust).includes('*'), 'no wildcard in the trust policy');
+    assert.ok(!(SUBJECT_KEY in statement.Condition.StringEquals), 'the subject is not also held in an exact match');
+  });
+
+  it('holds no wildcard but the repository’s name inside the subject', () => {
+    const [statement] = trust.Statement;
+    assert.equal(JSON.stringify(trust).split('*').length - 1, 1, 'exactly one wildcard in the trust policy');
+    assert.match(statement.Condition.StringLike[SUBJECT_KEY], /^repo:themaestro-dev@370255631\/\*@1487583420:ref:refs\/heads\/main$/);
+  });
+
+  it('lets the token GitHub issues for main through, and the subject without the wildcard form', () => {
+    const pattern = trust.Statement[0].Condition.StringLike[SUBJECT_KEY];
+    // The prefix as `gh api repos/themaestro-dev/themaestro/actions/oidc/customization/sub` returns it, then the ref.
+    assert.equal(like(pattern, 'repo:themaestro-dev@370255631/themaestro@1487583420:ref:refs/heads/main'), true);
+  });
+
+  it('refuses the plain subjects, a subject without the ids, another repository, another organisation and any other ref', () => {
+    const pattern = trust.Statement[0].Condition.StringLike[SUBJECT_KEY];
+    for (const refused of [
+      'repo:fps4/themaestro:ref:refs/heads/main',
+      'repo:themaestro-dev/themaestro:ref:refs/heads/main',
+      'repo:fps4@186746663/themaestro@1487583420:ref:refs/heads/main',
+      'repo:themaestro-dev@370255631/themaestro:ref:refs/heads/main',
+      'repo:themaestro-dev@370255631/themaestro@1:ref:refs/heads/main',
+      'repo:themaestro-dev@1/themaestro@1487583420:ref:refs/heads/main',
+      'repo:themaestro-dev@370255631/themaestro@1487583420:ref:refs/heads/other',
+      'repo:themaestro-dev@370255631/themaestro@1487583420:pull_request',
+      'repo:themaestro-dev@370255631/themaestro@1487583420:ref:refs/heads/main-2',
+      'repo:themaestro-dev@370255631/themaestro@14875834201:ref:refs/heads/main',
+    ]) assert.equal(like(pattern, refused), false, `${refused} is trusted`);
+  });
+
+  it('names neither the old organisation nor the old repository address', () => {
+    assert.ok(!JSON.stringify(trust).includes('fps4'), 'the trust policy names fps4');
   });
 });

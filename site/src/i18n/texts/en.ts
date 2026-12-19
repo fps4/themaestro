@@ -17,9 +17,9 @@ const en: Texts = {
     open: 'What is open',
   },
   links: {
-    repository: { label: 'GitHub', href: 'https://github.com/fps4/themaestro' },
+    repository: { label: 'GitHub', href: 'https://github.com/themaestro-dev/themaestro' },
     fieldNotes: { label: 'Field notes', href: 'https://faridgurbanov.com' },
-    licences: { label: 'Licences', href: 'https://github.com/fps4/themaestro/blob/main/LICENSE' },
+    licences: { label: 'Licences', href: 'https://github.com/themaestro-dev/themaestro/blob/main/LICENSE' },
     privacy: 'Privacy',
   },
   hero: {
@@ -218,7 +218,7 @@ const en: Texts = {
     ],
     more: 'What runs today is in trial and not yet judged; what is not there yet is an idea. The label of each part is in the repository:',
     moreLink: 'how much to trust each part',
-    moreHref: 'https://github.com/fps4/themaestro#how-much-to-trust-each-part',
+    moreHref: 'https://github.com/themaestro-dev/themaestro#how-much-to-trust-each-part',
     notThisTitle: 'What this is not',
     notThis:
       'The method speaks of running a product with agents. A reader who arrives looking for anomaly detection over telemetry will not find it here. And what it says about a law or a standard is a reading, not legal advice: which rules apply to a product stays the organisation’s to decide.',

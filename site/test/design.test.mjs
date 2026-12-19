@@ -184,7 +184,7 @@ test('the design’s colours are in the stylesheet, and the page says where it s
   assert.match(html, /id="stands"/);
   assert.match(text(html), /Runs today/);
   assert.match(text(html), /Not there yet/);
-  assert.match(html, /href="https:\/\/github\.com\/fps4\/themaestro#how-much-to-trust-each-part"/, 'the labels are one link away');
+  assert.match(html, /href="https:\/\/github\.com\/themaestro-dev\/themaestro#how-much-to-trust-each-part"/, 'the labels are one link away');
   assert.doesNotMatch(html, /<table/, 'the table of labels is not on the page');
 });
 
@@ -211,7 +211,7 @@ test('the privacy page and the four list pages have the same header and footer a
   const footer = part(first, 'footer');
   assert.match(footer, /© 2026 Farid Gurbanov/);
   assert.match(footer, /CC BY-SA 4\.0/);
-  assert.match(footer, /href="https:\/\/github\.com\/fps4\/themaestro"/);
+  assert.match(footer, /href="https:\/\/github\.com\/themaestro-dev\/themaestro"/);
   assert.match(footer, /<a href="\/privacy\/">Privacy<\/a>/);
   for (const path of ['privacy', 'list/sent', 'list/invalid', 'list/confirmed', 'list/left']) {
     const html = readFileSync(join(dist, path, 'index.html'), 'utf8');
@@ -226,7 +226,7 @@ test('the header names only places that exist', () => {
   const nav = part(part(home(), 'header'), 'nav');
   const hrefs = [...nav.matchAll(/href="([^"]+)"/g)].map((m) => m[1]);
   assert.deepEqual(hrefs, [
-    '/#how', '/#picture', '/#stands', '/#open', 'https://github.com/fps4/themaestro', 'https://faridgurbanov.com',
+    '/#how', '/#picture', '/#stands', '/#open', 'https://github.com/themaestro-dev/themaestro', 'https://faridgurbanov.com',
   ]);
   const html = home();
   for (const id of ['how', 'picture', 'stands', 'open']) assert.match(html, new RegExp(`id="${id}"`));
