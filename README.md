@@ -142,6 +142,19 @@ Pages arrive one at a time. Each is meant to be cited from a field note and to c
 
 The software that implements the method is not published here, and neither is any real company's record. This repository holds text, diagrams (written as Mermaid, so GitHub draws them), templates, one example on a fictional company and, in `site/`, the source of the website.
 
+## Where this repository lives, and what was done by hand
+
+This repository lives at [github.com/themaestro-dev/themaestro](https://github.com/themaestro-dev/themaestro), in the GitHub organisation The Maestro's public repositories are kept in. It was at `fps4/themaestro` until 2026-12-19. The old address redirects, with the history, the pull requests and their numbers kept. **No repository named `fps4/themaestro` is to be made again**: it would take over the redirect, and every link that follows it would lead to the wrong place.
+
+What the author did by hand, and when:
+
+| Date | What | Done |
+|---|---|---|
+| 2026-12-19 | Transferred the repository from `fps4` to `themaestro-dev`. | yes |
+| 2026-12-19 | Ran the organisation's rules over it, and checked them: 25 hold, 0 fail, 0 cannot be told. For this repository that set secret scanning with push protection, the ruleset on `main` (changes only by pull request) and approval for an outside contributor's fork; the rest held already. | yes |
+| still to do | Gave Cloudflare's GitHub connection this repository in the new organisation, and pointed the site's project at it. Until then the site may not build from the new address; [`site/README.md`](site/README.md) says what to check. | not yet |
+| still to do | Once the list's deploy role exists in the cloud account, set its trust policy's subject to the one in [`list/README.md`](list/README.md#deploy-role-trust-policy). Nothing running depends on it before then. | not yet |
+
 ## Licence and copyright
 
 Text and diagrams are [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The templates and the agent definitions, all of `templates/`, are MIT. Copyright is held by the author: © 2026 Farid Gurbanov. The name "The Maestro" is not licensed. Which folder is under which, and the full MIT text, are in [LICENSE](LICENSE).

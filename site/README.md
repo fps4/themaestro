@@ -95,7 +95,7 @@ For the check to read the commit, Cloudflare must build every push to `main` tha
 
 | Setting | Value |
 |---|---|
-| Source | the GitHub repository `fps4/themaestro`, branch `main` |
+| Source | the GitHub repository `themaestro-dev/themaestro`, branch `main` |
 | Root directory | `site` |
 | Build command | `npm ci && npm run build` |
 | Build output directory | `dist` (inside the root directory, so `site/dist`) |

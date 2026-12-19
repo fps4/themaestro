@@ -132,6 +132,8 @@ These are a draft that has not been run against an account. The first deploy may
 
 Only a workflow run of this repository on `main` can assume the role. A pull request's token names its own ref and does not match.
 
+GitHub issues this repository an immutable subject: the organisation's id and the repository's id stand in the claim beside the names, so a repository made later under the same name, in the same organisation or another, does not match. The prefix reads `repo:themaestro-dev@370255631/themaestro@1487583420` (read it again with `gh api repos/themaestro-dev/themaestro/actions/oidc/customization/sub` if the repository ever moves). The policy writes the name as a wildcard, because the ids are what hold the identity and a rename must not break the role, and so it uses `StringLike` for the subject; the audience stays an exact match.
+
 ```json
 {
   "Version": "2012-10-17",
@@ -144,8 +146,10 @@ Only a workflow run of this repository on `main` can assume the role. A pull req
       "Action": "sts:AssumeRoleWithWebIdentity",
       "Condition": {
         "StringEquals": {
-          "token.actions.githubusercontent.com:aud": "sts.amazonaws.com",
-          "token.actions.githubusercontent.com:sub": "repo:fps4/themaestro:ref:refs/heads/main"
+          "token.actions.githubusercontent.com:aud": "sts.amazonaws.com"
+        },
+        "StringLike": {
+          "token.actions.githubusercontent.com:sub": "repo:themaestro-dev@370255631/*@1487583420:ref:refs/heads/main"
         }
       }
     }
